@@ -83,6 +83,15 @@
         ],
         "createdAt": "2026-12-01T23:10:30.464Z",
         "reason": "Claude: stained-glass light sweep over the Mass photo, literal church light"
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:32:50.776Z",
+        "reason": "Claude: radial glows are literal light sources in the haunted theme (moon, candles, gate glow, red horizon), which the user asked to make more visually impactful"
       }
     ]
   }

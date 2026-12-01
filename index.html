@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sophia XV · Storyboard</title>
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noimageindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B0708'/><text x='50' y='72' font-size='66' text-anchor='middle' fill='%23C8102E' font-family='serif'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0B0708; --night-2:#160D0F; --blood:#C8102E; --blood-hi:#FF4D5E; --ember:#7A0A1C;
+  --candle:#E2B260; --blood-text:#F03A52; --bone:#EFE6DA; --mist:#A89A93;
+  --goth:'Pirata One',serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);color:var(--bone);-webkit-font-smoothing:antialiased}
+body{font-family:var(--serif);overflow-x:hidden;overflow-x:clip;background:var(--night)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.fog{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 30% at 20% 30%,rgba(200,16,46,.10),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(200,16,46,.08),transparent 70%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%)}}
+.grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- header ---------- */
+header.hero{position:relative;z-index:2;min-height:92vh;display:grid;place-items:center;text-align:center;padding:12vh 16px 8vh;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url(img/draft/E8326.jpg) center 40%/cover;filter:brightness(.38) saturate(1.1);transform:scale(1.08);animation:breathe 18s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:scale(1)}}
+header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,transparent,rgba(11,7,8,.95)),linear-gradient(transparent 60%,var(--night))}
+.hero-in{position:relative;z-index:2}
+.tag{font-family:var(--sans);font-weight:700;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--candle)}
+.hero h1{font-family:var(--goth);font-weight:400;font-size:clamp(84px,17vw,240px);line-height:.95;color:var(--blood-text);text-shadow:0 6px 30px rgba(0,0,0,.6);margin:14px 0 4px;animation:flicker 6s infinite}
+@keyframes flicker{0%,17%,21%,60%,63%,100%{opacity:1}19%,61%{opacity:.55}}
+.hero .sub{font-style:italic;font-size:clamp(22px,2.4vw,34px);color:var(--bone)}
+.brief{max-width:760px;margin:30px auto 0;font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--mist)}
+.brief b{color:var(--bone);font-weight:700}
+.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.legend span{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(226,178,96,.45);padding:8px 14px;color:var(--candle)}
+
+/* ---------- jump bar ---------- */
+.jump{position:sticky;top:0;z-index:20;background:rgba(11,7,8,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,16,46,.35);overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump-row{display:flex;gap:4px;padding:10px 16px;width:max-content}
+.jump a{font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mist);text-decoration:none;padding:7px 11px;border:1px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.jump a:hover,.jump a.on{color:var(--bone);border-color:var(--blood)}
+.jump a i{font-style:normal;color:var(--blood-hi);margin-right:6px}
+
+/* ---------- timeline ---------- */
+main{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:8vh 24px 10vh}
+.spine{position:absolute;left:62px;top:8vh;bottom:10vh;width:1px;background:linear-gradient(var(--blood),rgba(200,16,46,.15))}
+.sec{scroll-margin-top:64px;position:relative;display:grid;grid-template-columns:76px 1fr;gap:28px;padding:0 0 14vh}
+.node{position:relative;z-index:2;width:76px;height:76px;border-radius:50%;background:var(--night);border:1px solid var(--blood);display:grid;place-items:center;font-family:var(--goth);font-size:30px;color:var(--blood-hi);box-shadow:0 0 0 6px var(--night),0 0 30px rgba(200,16,46,.35)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sec-head h2{font-family:var(--goth);font-weight:400;font-size:clamp(44px,5.4vw,84px);line-height:1;color:var(--bone)}
+.sec-head h2 small{display:block;font-family:var(--serif);font-style:italic;font-size:.42em;color:var(--blood-hi);margin-top:6px}
+.meta{text-align:right;font-family:var(--sans);font-size:12px;line-height:1.9;letter-spacing:.08em;color:var(--mist)}
+.meta b{color:var(--candle);font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.board{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.lead{position:relative;overflow:hidden;background:#000;aspect-ratio:3/2;border:1px solid rgba(200,16,46,.35)}
+.lead img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .4s}
+.lead:hover img{transform:scale(1.04)}
+.lead .lbl{position:absolute;left:12px;top:12px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;background:var(--blood);color:#fff;padding:5px 9px}
+.lead .file{position:absolute;right:12px;bottom:12px;font-family:var(--sans);font-size:12px;font-weight:700;background:rgba(11,7,8,.75);padding:5px 9px;color:var(--bone)}
+.side{display:flex;flex-direction:column;gap:14px}
+.alts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.alt{position:relative;aspect-ratio:1;overflow:hidden;background:#000;border:1px solid rgba(239,230,218,.12);transition:border-color .2s,transform .3s var(--ease)}
+.alt img{width:100%;height:100%;object-fit:cover;opacity:.8;transition:opacity .3s}
+.alt:hover{border-color:var(--blood);transform:translateY(-3px)}
+.alt:hover img{opacity:1}
+.alt span{position:absolute;left:4px;bottom:4px;font-family:var(--sans);font-size:10px;font-weight:700;background:rgba(11,7,8,.8);padding:2px 5px}
+.card{border:1px solid rgba(239,230,218,.14);padding:14px 16px;background:rgba(22,13,15,.7)}
+.card h4{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--candle);margin-bottom:6px}
+.card p{font-size:18px;line-height:1.4}
+.card.fx{border-color:rgba(200,16,46,.45)}
+.card.fx h4{color:var(--blood-hi)}
+.vote{display:flex;gap:8px}
+.vote button{flex:1;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:11px 8px;border:1px solid rgba(239,230,218,.25);transition:background .2s,border-color .2s,color .2s}
+.vote button.on[data-v=keep]{background:#1E5132;border-color:#3FAF6B}
+.vote button.on[data-v=change]{background:var(--ember);border-color:var(--blood-hi)}
+.vote button.on[data-v=cut]{background:#333;border-color:#888;color:#bbb}
+.sec.cut .board,.sec.cut .sec-head{opacity:.35}
+
+/* ---------- summary ---------- */
+.summary{position:relative;z-index:2;max-width:900px;margin:0 auto 12vh;padding:0 24px;text-align:center}
+.summary h2{font-family:var(--goth);font-weight:400;font-size:clamp(52px,7vw,96px);color:var(--blood-text)}
+.summary p{font-family:var(--sans);font-size:15px;line-height:1.7;color:var(--mist);margin:10px 0 22px}
+.summary pre{text-align:left;white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.6;background:var(--night-2);border:1px solid rgba(200,16,46,.35);padding:18px;max-height:360px;overflow:auto;color:var(--bone)}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--sans);font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:15px 24px;background:var(--blood);color:#fff;transition:background .2s}
+.btn:hover{background:#E01E37}
+footer{position:relative;z-index:2;text-align:center;padding:30px;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);border-top:1px solid rgba(200,16,46,.25)}
+footer b{color:var(--candle)}
+
+/* reveal */
+.sec{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.sec.in{opacity:1;transform:none}
+
+@media (max-width:899px){
+  main{padding:6vh 12px 8vh}
+  .spine{left:30px}
+  .sec{grid-template-columns:44px 1fr;gap:12px;padding-bottom:10vh}
+  .node{width:44px;height:44px;font-size:20px;box-shadow:0 0 0 4px var(--night),0 0 20px rgba(200,16,46,.35)}
+  .board{grid-template-columns:1fr}
+  .meta{text-align:left}
+  .alts{grid-template-columns:repeat(4,1fr)}
+  .card p{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.fog,.hero-bg,.hero h1{animation:none}.sec{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="fog"></div><div class="grain"></div>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-in">
+    <div class="tag">XV Años · October 31 · Thank-you site · Storyboard v1</div>
+    <h1>Sophia</h1>
+    <div class="sub">A haunted night in red — the day, in order</div>
+    <p class="brief">This is the <b>rough draft</b> of how the thank-you site will flow, in the order the day happened. Each part shows a <b>lead photo</b>, a few alternates, the source range in the photo folders, and the <b>planned animation</b> for the final site. Tap an alternate to try it as the lead, then mark each part <b>Keep</b>, <b>Change</b> or <b>Cut</b>. At the bottom you can copy all your decisions in one go.</p>
+    <div class="legend"><span>21 parts</span><span>Morning · Church · Portraits · Party</span><span>Church shots use the color edits</span></div>
+  </div>
+</header>
+
+<nav class="jump" id="jump"><div class="jump-row" id="jumpRow"></div></nav>
+
+<main id="timeline"><div class="spine"></div></main>
+
+<section class="summary">
+  <h2>Your picks</h2>
+  <p>Everything you choose on this page is remembered on this device. Copy it and send it back to move to the next round (choosing all the photos per part).</p>
+  <pre id="out"></pre>
+  <button class="btn" id="copyBtn">Copy my picks</button>
+</section>
+
+<footer>Sophia · XV · Storyboard draft &nbsp;·&nbsp; <b>REGO Agency</b></footer>
+
+<script>
+(async () => {
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
+const fileName = k => k.startsWith('E') ? 'Edits/238A' + k.slice(1) : k.startsWith('C') ? 'Church edit ' + k.slice(1) : 'DOE ' + k;
+let state = {}; try { state = JSON.parse(localStorage.getItem('sophia-sb') || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem('sophia-sb', JSON.stringify(state)); } catch (e) {} renderOut(); };
+
+const picks = await fetch('picks.json').then(r => r.json());
+const tl = $('#timeline'), jr = $('#jumpRow');
+
+picks.forEach((s, i) => {
+  const st = state[s.id] || (state[s.id] = { lead: s.lead, vote: '' });
+  const sec = document.createElement('section');
+  sec.className = 'sec'; sec.id = s.id;
+  sec.innerHTML = `
+    <div class="node">${ROMAN[i]}</div>
+    <div>
+      <div class="sec-head">
+        <h2>${s.t}<small>${s.es}</small></h2>
+        <div class="meta"><b>${s.when}</b><br>${s.src}</div>
+      </div>
+      <div class="board">
+        <div class="lead"><img src="img/draft/${st.lead}.jpg" alt="" loading="lazy"><span class="lbl">Lead</span><span class="file">${fileName(st.lead)}</span></div>
+        <div class="side">
+          <div class="alts">${[s.lead, ...s.alts].map(a => `<button class="alt" data-k="${a}"><img src="img/draft/${a}.jpg" alt="" loading="lazy"><span>${a}</span></button>`).join('')}</div>
+          <div class="card"><h4>What happened</h4><p>${s.note}</p></div>
+          <div class="card fx"><h4>Planned for the final site</h4><p>${s.fx}</p></div>
+          <div class="vote">${['keep', 'change', 'cut'].map(v => `<button data-v="${v}" class="${st.vote === v ? 'on' : ''}">${v}</button>`).join('')}</div>
+        </div>
+      </div>
+    </div>`;
+  tl.appendChild(sec);
+  if (st.vote === 'cut') sec.classList.add('cut');
+  $$('.alt', sec).forEach(b => b.addEventListener('click', () => {
+    const img = $('.lead img', sec); img.style.opacity = 0;
+    setTimeout(() => { img.src = `img/draft/${b.dataset.k}.jpg`; img.style.opacity = 1; }, 200);
+    $('.lead .file', sec).textContent = fileName(b.dataset.k);
+    st.lead = b.dataset.k; save();
+  }));
+  $$('.vote button', sec).forEach(b => b.addEventListener('click', () => {
+    st.vote = st.vote === b.dataset.v ? '' : b.dataset.v;
+    $$('.vote button', sec).forEach(x => x.classList.toggle('on', x.dataset.v === st.vote));
+    sec.classList.toggle('cut', st.vote === 'cut'); save();
+  }));
+  const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = `<i>${ROMAN[i]}</i>${s.t}`; jr.appendChild(a);
+});
+
+function renderOut() {
+  $('#out').textContent = 'Sophia XV — storyboard picks\n\n' + picks.map((s, i) => {
+    const st = state[s.id] || {};
+    return `${ROMAN[i]}. ${s.t} — lead: ${fileName(st.lead || s.lead)}${st.vote ? ' — ' + st.vote.toUpperCase() : ''}`;
+  }).join('\n');
+}
+renderOut();
+$('#copyBtn').addEventListener('click', () => {
+  navigator.clipboard && navigator.clipboard.writeText($('#out').textContent).then(() => { $('#copyBtn').textContent = 'Copied!'; setTimeout(() => $('#copyBtn').textContent = 'Copy my picks', 1400); });
+});
+
+/* reveal + active link */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); }), { rootMargin: '0px 0px -10% 0px' });
+$$('.sec').forEach(s => io.observe(s));
+const links = $$('#jumpRow a');
+const io2 = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id));
+  const on = links.find(l => l.classList.contains('on')); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('.sec').forEach(s => io2.observe(s));
+})();
+</script>
+</body>
+</html>

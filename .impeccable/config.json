@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T22:51:04.323Z",
+        "reason": "Claude: red candle-glow on the gothic numerals is the haunted Halloween theme"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T22:51:04.541Z",
+        "reason": "Claude: storyboard header label, internal draft page"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T22:51:04.779Z",
+        "reason": "Claude: film grain overlay"
+      },
+      {
+        "rule": "all-caps-body",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T22:51:05.019Z",
+        "reason": "Claude: short labels and meta lines in the storyboard"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T22:51:05.233Z",
+        "reason": "Claude: body clip prevents horizontal scroll from fog layer"
+      }
+    ]
+  }
+}

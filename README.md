@@ -1,11 +1,12 @@
-# Sophia · XV — thank-you site (storyboard)
+# Sophia · XV — thank-you site
 
-Rough-draft storyboard for Sophia's quinceañera thank-you site (Halloween party, red theme).
-Shows the day in order — 21 parts — with a lead photo, alternates, source range in the photo
-folders and the planned animation per part. Viewers can swap leads, mark Keep / Change / Cut,
-and copy their picks. Built by REGO Agency; final build is planned for Base44.
+Thank-you site for Sophia's quinceañera (Halloween party, red theme): 21 parts of the day in order,
+each with its own haunted treatment (wax-sealed envelope gate, candle-lit details, stained-glass Mass,
+doors that open, spotlight throne, draggable polaroids, Thriller strobe, glow-stick hora loca, petals).
+EN/ES. Built by REGO Agency; final build planned for Base44.
 
-- `picks.json` — the parts, picks and notes (edit this to change the storyboard)
+- `/` — the thank-you site (photos come from `storyboard/storyboard.json`)
+- `/storyboard/` — the picking board (tag `storyboard-v1` = the original layout)
 - `img/draft/` — web-sized copies of the picked photos (1400px)
 
 Not indexed by search engines (`noindex` meta).

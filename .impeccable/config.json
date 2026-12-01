@@ -47,6 +47,42 @@
         ],
         "createdAt": "2026-12-01T22:51:05.233Z",
         "reason": "Claude: body clip prevents horizontal scroll from fog layer"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:10:29.788Z",
+        "reason": "Claude: lightbox img gets its src when opened"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:10:30.004Z",
+        "reason": "Claude: gate envelope is a drawn object; contents are absolutely placed"
+      },
+      {
+        "rule": "gpt-thin-border-wide-shadow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:10:30.234Z",
+        "reason": "Claude: envelope edge + drop shadow so the black envelope reads against the dark gate"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:10:30.464Z",
+        "reason": "Claude: stained-glass light sweep over the Mass photo, literal church light"
       }
     ]
   }

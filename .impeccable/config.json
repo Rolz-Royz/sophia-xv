@@ -92,6 +92,24 @@
         ],
         "createdAt": "2026-12-01T23:32:50.776Z",
         "reason": "Claude: radial glows are literal light sources in the haunted theme (moon, candles, gate glow, red horizon), which the user asked to make more visually impactful"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "theme.css"
+        ],
+        "createdAt": "2026-12-01T23:55:32.484Z",
+        "reason": "Claude: single hero word 'Sophia' shaded as dripping blood-red in the haunted theme; user asked for a much more impactful opening"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-01T23:55:32.708Z",
+        "reason": "Claude: single hero word 'Sophia' shaded as dripping blood-red in the haunted theme; user asked for a much more impactful opening"
       }
     ]
   }

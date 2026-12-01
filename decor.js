@@ -85,10 +85,29 @@ document.addEventListener('sophia:render', e => {
   });
 
   /* ----- I. hero: moon, lightning, bats, dripping name, scroll cue ----- */
+  /* The hero becomes a tall section with a sticky stage, so scrolling can
+     carry the camera into the castle before the letter appears. */
   const hero = sec('portraits');
-  hero.append(el('<div class="moon"></div>'), el('<div class="flash" id="heroFlash"></div>'),
-    el(`<div class="scroll-cue"><span>${t('Scroll', 'Desliza')}</span><i></i></div>`));
-  $('.hero-in h1', hero).after(el(`<svg class="hero-drip" viewBox="0 0 1200 70" preserveAspectRatio="none" fill="currentColor">${drips().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`));
+  const stage = el('<div class="hero-stage" id="heroStage"></div>');
+  const zoom = el('<div class="hero-zoom" id="heroZoom"></div>');
+  zoom.append($('#heroBg', hero));
+  stage.append(zoom, el('<div class="hero-tint" id="heroTint"></div>'), el('<div class="moon" id="heroMoon"></div>'));
+  ['a', 'b', 'c'].forEach(k => stage.append(el(`<div class="fogL fog-${k}"></div>`)));
+  stage.append(el('<div class="heartbeat" id="heartbeat"></div>'));
+  const mist = $('.mist-layer', hero); if (mist) stage.append(mist);
+  const inner = $('.hero-in', hero); stage.append(inner);
+  stage.append(el('<div class="vignette"></div>'), el('<div class="flash" id="heroFlash"></div>'),
+    el(`<div class="scroll-cue" id="scrollCue"><span>${t('Scroll to enter', 'Desliza para entrar')}</span><i></i></div>`), el('<div class="hero-black" id="heroBlack"></div>'));
+  hero.append(stage);
+  // split the name into letters, with an outlined echo behind
+  const h1 = $('h1', inner); const name = h1.textContent.trim();
+  h1.innerHTML = name.split('').map(c => `<span class="ltr">${c}</span>`).join('') + `<span class="echo" aria-hidden="true">${name}</span>`;
+  h1.setAttribute('aria-label', name);
+  // dripping bar under the name, with drops that fall from it
+  const dw = el('<div class="drip-wrap" id="dripWrap"></div>');
+  dw.append(el(`<svg class="hero-drip" viewBox="0 0 1200 70" preserveAspectRatio="none" fill="currentColor">${drips().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`));
+  for (let i = 0; i < 5; i++) dw.append(el(`<i class="drop" style="left:${R(8, 92)}%"></i>`));
+  h1.after(dw);
 
   /* ----- letter: card, corners, wax seal, drawn rose ----- */
   const letter = $('#letter .letter');
@@ -210,6 +229,7 @@ document.addEventListener('sophia:render', e => {
 /* ---------- motion for the new layers ---------- */
 function animate() {
   gsap.registerPlugin(ScrollTrigger);
+  heroCinema();
 
   /* hero: lightning every few seconds while the hero is on screen */
   let heroOn = true;
@@ -221,7 +241,7 @@ function animate() {
   setTimeout(strike, 4200);
 
   /* bats: fly across the hero, the Thriller and the finale */
-  ['#portraits', '#surprise', '#finale'].forEach(sel => {
+  ['#heroStage', '#surprise', '#finale'].forEach(sel => {
     const host = document.querySelector(sel); if (!host || reduce) return;
     let on = false;
     ScrollTrigger.create({ trigger: host, start: 'top 80%', end: 'bottom 20%', onToggle: s => on = s.isActive });
@@ -265,6 +285,80 @@ function animate() {
 
   /* candles light at the end */
   gsap.from('.end-candles .candle', { y: 60, opacity: 0, duration: 1, stagger: .08, ease: 'power3.out', scrollTrigger: { trigger: '.end-candles', start: 'top 95%' } });
+}
+
+/* ---------- the opening: wax spill → lightning → bats → the name falls ---------- */
+function heroCinema() {
+  const ltrs = [...document.querySelectorAll('#portraits .ltr')];
+  const extras = ['#portraits .xv', '#portraits .hero-in p', '#scrollCue'];
+  gsap.set('#heroBg', { scale: 1.3, filter: 'brightness(.35) saturate(.6)' });
+  gsap.set('#heroTint', { opacity: .9 });
+  gsap.set(ltrs, { yPercent: -160, opacity: 0, rotate: () => R(-25, 25), filter: 'blur(14px)' });
+  gsap.set(extras, { opacity: 0, y: 30 });
+  gsap.set('#portraits .echo', { opacity: 0, scale: 1.6 });
+  gsap.set('#dripWrap .hero-drip', { scaleY: 0, transformOrigin: '50% 0' });
+
+  const flash = (tl, at, peak = 1) => tl.to('#heroFlash', { opacity: peak, duration: .04 }, at).to('#heroFlash', { opacity: .15, duration: .07 }).to('#heroFlash', { opacity: peak * .8, duration: .04 }).to('#heroFlash', { opacity: 0, duration: .7 });
+
+  document.addEventListener('sophia:open', () => {
+    if (reduce) { gsap.set(ltrs, { yPercent: 0, opacity: 1, rotate: 0, filter: 'none' }); gsap.set(extras, { opacity: 1, y: 0 }); gsap.set(['#heroBg'], { scale: 1, filter: 'none' }); gsap.set('#heroTint', { opacity: .3 }); gsap.set('#dripWrap .hero-drip', { scaleY: 1 }); gsap.set('#portraits .echo', { opacity: .3, scale: 1 }); return; }
+    // the broken seal spills its wax across the screen from where it was
+    const s = document.getElementById('seal'), r = s ? s.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const iris = el('<div class="iris"></div>'); document.body.append(iris);
+    const tl = gsap.timeline();
+    tl.fromTo(iris, { clipPath: `circle(0px at ${cx}px ${cy}px)` }, { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px at ${cx}px ${cy}px)`, duration: 1.1, ease: 'power3.in' }, .45)
+      // lightning tears the red open onto the castle
+      .add(() => { const f = document.getElementById('heroFlash'); if (f) gsap.fromTo(f, { opacity: 1 }, { opacity: 0, duration: .5 }); }, 2.3)
+      .to(iris, { opacity: 0, duration: .55, ease: 'power2.out', onComplete: () => iris.remove() }, 2.3)
+      .to('#heroBg', { scale: 1, filter: 'brightness(.72) saturate(1.08) contrast(1.12)', duration: 3.4, ease: 'expo.out' }, 2.3)
+      .to('#heroTint', { opacity: .5, duration: 2.6, ease: 'power2.out' }, 2.4)
+      .add(batSwarm, 2.5)
+      // the name drops in, letter by letter
+      .to(ltrs, { yPercent: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', duration: 1.1, stagger: .09, ease: 'back.out(1.6)' }, 2.7);
+    flash(tl, 3.55, 1);
+    tl.to('#portraits .echo', { opacity: .35, scale: 1, duration: 1.6, ease: 'expo.out' }, 3.55)
+      .to('#dripWrap .hero-drip', { scaleY: 1, duration: 1.6, ease: 'power2.out' }, 3.6)
+      .to(extras, { opacity: 1, y: 0, duration: 1.2, stagger: .15, ease: 'expo.out' }, 3.9)
+      .add(() => { document.getElementById('portraits').classList.add('alive'); dropLoop(); }, 4.4);
+  });
+
+  // falling drops from the drip bar
+  function dropLoop() {
+    document.querySelectorAll('#dripWrap .drop').forEach((d, i) => {
+      const go = () => gsap.fromTo(d, { y: 0, opacity: 1, scaleY: 1 }, { y: R(90, 200), opacity: 0, scaleY: 1.8, duration: R(1.1, 1.8), ease: 'power2.in', delay: R(1, 5), onComplete: go });
+      setTimeout(go, i * 700);
+    });
+  }
+
+  // a swarm of bats bursts out of the castle toward the viewer
+  function batSwarm() {
+    const st = document.getElementById('heroStage'); if (!st) return;
+    const W = st.offsetWidth, H = st.offsetHeight;
+    for (let i = 0; i < 16; i++) {
+      const b = el(`<div class="bat" style="--w:${R(18, 34)}px">${SVG.bat}</div>`); st.append(b);
+      const a = R(-Math.PI, 0), d = R(.6, 1.1) * Math.max(W, H);
+      gsap.set(b, { x: W * .5, y: H * .55, scale: .4, opacity: 0 });
+      gsap.to(b, { x: W * .5 + Math.cos(a) * d, y: H * .55 + Math.sin(a) * d * .7, scale: R(1.6, 3.2), opacity: 1, duration: R(1.6, 2.6), ease: 'power1.in', delay: i * .04, onComplete: () => b.remove() });
+    }
+  }
+
+  // scrolling carries the camera through the castle door, then into darkness
+  gsap.timeline({ scrollTrigger: { trigger: '#portraits', start: 'top top', end: 'bottom bottom', scrub: true } })
+    .to('#heroZoom', { scale: 3.4, ease: 'power2.in', duration: 1 }, 0)
+    .to('#portraits .hero-in', { yPercent: -35, scale: 1.25, opacity: 0, filter: 'blur(8px)', ease: 'power1.in', duration: .5 }, 0)
+    .to('#scrollCue', { opacity: 0, duration: .1 }, 0)
+    .to('#heroMoon', { yPercent: -60, opacity: 0, duration: .6 }, 0)
+    .to('.fogL', { yPercent: -35, opacity: 1, duration: 1 }, 0)
+    .to('#heroBlack', { opacity: 1, duration: .25 }, .75);
+
+  // depth: layers drift against the pointer (desktop only)
+  if (fine && !reduce) {
+    const st = document.getElementById('heroStage');
+    const layers = [['#heroZoom .hero-bg', -18], ['#heroMoon', -30], ['.fog-a', 26], ['.fog-b', 40], ['.fog-c', 60], ['#portraits .hero-in', 14]];
+    const qs = layers.map(([s, k]) => { const n = document.querySelector(s); return n && [gsap.quickTo(n, 'x', { duration: 1.2, ease: 'power3' }), gsap.quickTo(n, 'y', { duration: 1.2, ease: 'power3' }), k]; }).filter(Boolean);
+    st.addEventListener('pointermove', e => { const nx = e.clientX / innerWidth - .5, ny = e.clientY / innerHeight - .5; qs.forEach(([qx, qy, k]) => { qx(-nx * k); qy(-ny * k); }); });
+  }
 }
 
 /* ---------- embers rising through the whole page ---------- */

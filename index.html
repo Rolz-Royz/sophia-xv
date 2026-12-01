@@ -134,7 +134,6 @@ html[lang=en] .es, html[lang=es] .en{display:none!important}
 /* mass: stained-glass sweep */
 .glass{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
 .glass .lead{aspect-ratio:3/2}
-.glass .lead::after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 35%,rgba(255,80,90,.22) 42%,rgba(226,178,96,.25) 48%,rgba(90,120,255,.18) 54%,transparent 62%);mix-blend-mode:screen;transform:translateX(-60%);animation:sweep 7s ease-in-out infinite}
 @keyframes sweep{0%,15%{transform:translateX(-60%)}60%,100%{transform:translateX(60%)}}
 .glass .side{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .glass .side .ph{aspect-ratio:1}
@@ -310,6 +309,7 @@ footer b{color:var(--candle)}
 }
 @media (prefers-reduced-motion:reduce){.grain,.mist-layer,.fog,.petal,.wave i,.glass .lead::after,.spin img,.flick,.thriller::before,.thriller::after{animation:none!important}}
 </style>
+<link rel="stylesheet" href="theme.css">
 </head>
 <body class="locked">
 <div class="progress" id="progress"></div>
@@ -351,6 +351,7 @@ footer b{color:var(--candle)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Draggable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="decor.js"></script>
 <script>
 (async () => {
 const $ = (s, c = document) => c.querySelector(s);
@@ -435,6 +436,7 @@ S.push(`<section class="sec" id="finale"><canvas id="petals"></canvas>
   <p>${t('Your presence was the most beautiful gift. This haunted night will live in my heart forever.', 'Su presencia fue el regalo más bonito. Esta noche embrujada vivirá para siempre en mi corazón.')}</p>
   <div class="sig">Sophia</div></section>`);
 $('#main').innerHTML = S.join('\n');
+document.dispatchEvent(new CustomEvent('sophia:render', { detail: { parts, P, ROMAN, idx, t } }));
 $$('#main > section').forEach(s => { const p = P[s.id]; if (p) s.dataset.name = p.t; });
 
 /* ---------- language ---------- */
@@ -472,7 +474,7 @@ gsap.to('#progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 
 gsap.set('.hero-in > *', { opacity: 0, y: 40 });
 let opened = false;
 $('#seal').addEventListener('click', open);
-if (/[?&]open\b/.test(location.search)) addEventListener('load', open);
+if (/[?&]open\b/.test(location.search)) { if (document.readyState === 'complete') setTimeout(open, 50); else addEventListener('load', open); }
 function open() {
   if (opened) return; opened = true;
   gsap.timeline()

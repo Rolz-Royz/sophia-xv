@@ -1,0 +1,213 @@
+/* =========================================================
+   Sophia XV — atmosphere layer (backgrounds, ornaments, light)
+   Decorations live in .dec elements behind content (z-index:-1
+   inside each isolated section), injected by decor.js.
+   ========================================================= */
+.sec{isolation:isolate}
+.dec{position:absolute;pointer-events:none;z-index:-1}
+.dec-fill{inset:0}
+
+/* ---------- section moods ---------- */
+.mood-velvet{background:radial-gradient(80% 60% at 50% 0%,#3A0A14 0%,#16070A 55%,#0B0708 100%)}
+.mood-crypt{background:radial-gradient(70% 70% at 50% 40%,#1D1416,#0B0708 75%)}
+.mood-church{background:radial-gradient(70% 60% at 50% 0%,#3B2210 0%,#170D08 50%,#0B0708 90%)}
+.mood-blood{background:linear-gradient(180deg,#0B0708 0%,#2B0610 50%,#0B0708 100%)}
+.mood-night{background:radial-gradient(60% 50% at 50% 30%,#1B1220,#08050A 80%)}
+.damask{inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='180' viewBox='0 0 140 180'%3E%3Cg fill='none' stroke='%23F03A52' stroke-width='1.2'%3E%3Cpath d='M70 20c-18 22-18 46 0 68 18-22 18-46 0-68z'/%3E%3Cpath d='M70 88c-26 4-40 22-40 42 15-5 30-15 40-42zm0 0c26 4 40 22 40 42-15-5-30-15-40-42z'/%3E%3Cpath d='M70 34v40M56 54c8 5 20 5 28 0'/%3E%3Ccircle cx='70' cy='146' r='4'/%3E%3Cpath d='M0 0c13 15 13 34 0 49M140 0c-13 15-13 34 0 49M0 131c13 15 13 34 0 49M140 131c-13 15-13 34 0 49'/%3E%3C/g%3E%3C/svg%3E");background-size:140px 180px;-webkit-mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 50%,#000,transparent)}
+
+/* giant outlined numeral behind each heading */
+.numeral{right:-2vw;top:4vh;font-family:var(--goth);font-size:34vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(240,58,82,.16);white-space:nowrap;user-select:none}
+
+/* blood drip edge at the bottom of a section */
+.drips{left:0;right:0;bottom:-1px;height:70px;z-index:2;color:var(--night)}
+.drips svg{width:100%;height:100%;display:block}
+
+/* thorn-and-rose divider */
+.divider{position:relative;height:90px;display:grid;place-items:center;background:var(--night);overflow:hidden}
+.divider svg{width:min(560px,86vw);height:60px;color:var(--blood)}
+.divider .stem{stroke-dasharray:1;stroke-dashoffset:1}
+
+/* rising embers */
+#embers{position:fixed;inset:0;z-index:60;pointer-events:none}
+
+/* lantern: a warm light that follows the pointer */
+.lantern{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:61;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(255,140,90,.10),rgba(200,16,46,.05) 45%,transparent);mix-blend-mode:screen;opacity:0;transition:opacity .6s}
+.lantern.on{opacity:1}
+
+/* photo finishing: gold hairline + inner vignette */
+#main .ph::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(226,178,96,.28),inset 0 0 60px rgba(0,0,0,.45);transition:box-shadow .5s}
+#main .ph img{transition:transform 1.2s var(--ease),filter .6s}
+@media (hover:hover){#main .ph:hover img{transform:scale(1.045);filter:saturate(1.12) contrast(1.04)}#main .ph:hover::after{box-shadow:inset 0 0 0 1px rgba(226,178,96,.6),inset 0 0 40px rgba(0,0,0,.3)}}
+
+/* filigree corners on feature photos */
+.orn-frame{position:relative}
+.corner{position:absolute;width:64px;height:64px;color:var(--candle);z-index:3;pointer-events:none;opacity:.9}
+.corner.tl{left:-10px;top:-10px}.corner.tr{right:-10px;top:-10px;transform:scaleX(-1)}
+.corner.bl{left:-10px;bottom:-10px;transform:scaleY(-1)}.corner.br{right:-10px;bottom:-10px;transform:scale(-1,-1)}
+
+/* ---------- I. hero ---------- */
+.moon{position:absolute;pointer-events:none;left:50%;top:6%;width:min(46vw,560px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;z-index:1;background:radial-gradient(circle at 40% 38%,rgba(255,236,220,.55),rgba(255,180,170,.22) 40%,rgba(200,16,46,.10) 62%,transparent 72%);filter:blur(2px);mix-blend-mode:screen}
+.bat{position:absolute;z-index:3;width:var(--w,46px);color:#050304;pointer-events:none;offset-rotate:0deg}
+.bat svg{width:100%;display:block;animation:flap .22s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.55)}}
+.flash{position:absolute;inset:0;z-index:2;background:radial-gradient(70% 60% at 60% 20%,rgba(255,230,240,.55),rgba(255,255,255,.05) 70%);opacity:0;pointer-events:none}
+.hero-drip{display:block;width:min(70vw,860px);height:70px;margin:-26px auto 0;color:var(--blood-text)}
+.scroll-cue{position:absolute;left:50%;bottom:4vh;z-index:3;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--mist)}
+.scroll-cue i{width:2px;height:46px;background:linear-gradient(var(--blood-text),transparent);transform-origin:top;animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* letter */
+.letter-card{position:relative;padding:5vh 3.4vw;background:linear-gradient(160deg,rgba(40,12,18,.75),rgba(14,8,10,.9));border:1px solid rgba(226,178,96,.25)}
+.wax{display:inline-block;width:86px;height:86px;vertical-align:middle;margin-left:16px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.rose-draw{right:2vw;bottom:6vh;width:min(18vw,220px);height:auto;color:var(--blood);opacity:.8}
+.rose-draw path{stroke-dasharray:1;stroke-dashoffset:1}
+
+/* details: candles */
+.candles{position:relative;display:flex;justify-content:space-around;align-items:flex-end;height:130px;margin-top:-30px;z-index:2}
+.candle{position:relative;width:26px;background:linear-gradient(90deg,#d9cdb8,#f4ecdd 40%,#bfb19a);border-radius:3px 3px 2px 2px}
+.candle::before{content:"";position:absolute;left:50%;top:-30px;width:14px;height:28px;margin-left:-7px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb347 45%,#ff5a2a 70%,transparent 72%);filter:blur(.4px);animation:flame 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candle::after{content:"";position:absolute;left:50%;top:-90px;width:160px;height:160px;margin-left:-80px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,80,.22),transparent);animation:glow 2.4s ease-in-out infinite alternate}
+@keyframes flame{0%{transform:scale(1,1) rotate(-2deg)}50%{transform:scale(.92,1.08) rotate(2deg)}100%{transform:scale(1.05,.95) rotate(-1deg)}}
+@keyframes glow{to{opacity:.6;transform:scale(1.1)}}
+.drip-wax{position:absolute;top:0;width:6px;border-radius:0 0 4px 4px;background:#efe6d6}
+
+/* glam: vanity mirror bulbs */
+.vanity{position:relative;padding:22px;background:linear-gradient(135deg,#2a1a12,#120a08);border:1px solid rgba(226,178,96,.4)}
+.bulbs{inset:0;z-index:2}
+.bulb{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#3a2c22;box-shadow:0 0 0 2px rgba(0,0,0,.4);transition:background .3s,box-shadow .3s}
+.bulb.on{background:#fff4d6;box-shadow:0 0 10px 3px rgba(255,214,140,.85),0 0 26px 8px rgba(255,170,80,.35)}
+
+/* spotlight beams */
+.beams{left:0;right:0;top:0;height:120%;background:conic-gradient(from 168deg at 30% -8%,transparent 0deg,rgba(255,220,200,.10) 6deg,transparent 14deg),conic-gradient(from 186deg at 70% -8%,transparent 0deg,rgba(255,200,200,.09) 6deg,transparent 14deg),conic-gradient(from 177deg at 50% -10%,transparent 0deg,rgba(255,240,230,.07) 8deg,transparent 18deg);animation:sway 9s ease-in-out infinite alternate;transform-origin:50% 0}
+@keyframes sway{to{transform:skewX(4deg)}}
+
+/* gifts: bows */
+.gift .lid .bow{position:absolute;left:50%;top:50%;width:90px;transform:translate(-50%,-62%);z-index:3;color:var(--blood-text);filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.ribbons{inset:0;opacity:.12;background:repeating-linear-gradient(-35deg,transparent 0 80px,rgba(240,58,82,.6) 80px 92px,transparent 92px 200px)}
+
+/* leaving: film strip */
+.film{position:relative;padding:26px 0;background:#050304;border-top:1px solid #222;border-bottom:1px solid #222}
+.film::before,.film::after{content:"";position:absolute;left:0;right:0;height:14px;background:repeating-linear-gradient(90deg,transparent 0 10px,#d8d0c4 10px 22px,transparent 22px 34px);opacity:.55}
+.film::before{top:6px}.film::after{bottom:6px}
+.swipe-hint{display:flex;align-items:center;gap:10px;margin-top:16px;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mist)}
+.swipe-hint i{display:block;width:60px;height:1px;background:var(--blood-text);animation:hintx 1.6s var(--ease) infinite}
+@keyframes hintx{0%{transform:scaleX(0);transform-origin:0 50%}60%{transform:scaleX(1);transform-origin:0 50%}61%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+
+/* mass: rose window + rays */
+.rose-window{right:-8vw;top:-6vh;width:min(60vw,760px);aspect-ratio:1;opacity:.22;animation:spin-slow 120s linear infinite}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.rays{left:-10%;right:-10%;top:0;height:100%;background:repeating-conic-gradient(from 160deg at 75% -20%,rgba(255,200,120,.06) 0deg 3deg,transparent 3deg 9deg);-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+
+/* altar: gothic tracery over the arches */
+.arches .ph{overflow:visible}
+.arches .ph img{border-radius:inherit}
+.tracery{position:absolute;left:-6%;right:-6%;top:-7%;height:30%;color:var(--candle);z-index:3;pointer-events:none;opacity:.75}
+
+/* mariachi: papel picado */
+.picado{left:0;right:0;top:0;height:150px;z-index:2}
+.picado svg{width:100%;height:100%;display:block}
+.flag{transform-origin:50% 0;animation:swing 3s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+
+/* staircase: outlined XV */
+.big-xv{left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--goth);font-size:48vw;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(226,178,96,.14)}
+
+/* decor: cobwebs + drifting skulls */
+.web{width:min(30vw,340px);color:rgba(239,230,218,.22)}
+.web.tl{left:0;top:0}.web.tr{right:0;top:0;transform:scaleX(-1)}
+.spider{position:absolute;left:min(22vw,250px);top:0;width:2px;height:120px;background:rgba(239,230,218,.35);transform-origin:top;animation:dangle 6s ease-in-out infinite alternate}
+.spider::after{content:"";position:absolute;left:-9px;bottom:-14px;width:20px;height:16px;border-radius:50%;background:#050304;box-shadow:0 0 0 1px rgba(239,230,218,.15)}
+@keyframes dangle{from{height:90px;transform:rotate(-4deg)}to{height:170px;transform:rotate(4deg)}}
+.skull{position:absolute;width:var(--s,60px);color:rgba(240,58,82,.12);animation:float var(--d,14s) ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(var(--x,30px),-60px) rotate(12deg)}}
+
+/* entrance: real doors */
+.door{background:linear-gradient(90deg,#140608,#2E0B12 30%,#3a0f18 50%,#2E0B12 70%,#140608)!important}
+.door .panel{position:absolute;left:14%;right:14%;border:1px solid rgba(226,178,96,.35);border-radius:999px 999px 4px 4px}
+.door .panel.a{top:8%;height:46%}.door .panel.b{top:60%;height:30%;border-radius:4px}
+.door .ring{position:absolute;top:47%;width:44px;height:44px;border-radius:50%;border:4px solid var(--candle);box-shadow:0 0 14px rgba(226,178,96,.5)}
+.door.l .ring{right:5%}.door.r .ring{left:5%}
+.door .knob{display:none}
+.spill{position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;z-index:1;background:#fff;box-shadow:0 0 60px 30px rgba(255,200,160,.6),0 0 160px 80px rgba(200,16,46,.35);opacity:0}
+
+/* throne: curtains + crown */
+.curtain{top:0;bottom:0;width:14vw;z-index:2;background:repeating-linear-gradient(90deg,#3A0710 0,#7A0A1C 22px,#2A050C 40px);box-shadow:inset -20px 0 40px rgba(0,0,0,.6)}
+.curtain.l{left:0}.curtain.r{right:0;transform:scaleX(-1)}
+.curtain::after{content:"";position:absolute;left:0;right:-20px;top:0;height:60px;background:radial-gradient(ellipse 34px 30px at 30px 0,#7A0A1C 98%,transparent) 0 0/60px 100% repeat-x}
+.crown{display:block;width:120px;margin:0 auto 14px;color:var(--candle);filter:drop-shadow(0 0 12px rgba(226,178,96,.45))}
+
+/* guests: marquee 15 */
+.marquee15{left:50%;top:52%;transform:translate(-50%,-50%);font-family:var(--goth);font-size:min(60vw,720px);line-height:.8;color:rgba(240,58,82,.07);-webkit-text-stroke:2px rgba(240,58,82,.35);text-shadow:0 0 60px rgba(200,16,46,.25)}
+.bulb-dots{left:50%;top:52%;transform:translate(-50%,-50%);width:min(60vw,720px);height:min(48vw,580px);background-image:radial-gradient(circle,rgba(255,230,190,.9) 0 2px,transparent 3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(60% 60% at 50% 50%,#000 30%,transparent 70%);mask-image:radial-gradient(60% 60% at 50% 50%,#000 30%,transparent 70%);opacity:.25;animation:twinkle 1.4s steps(2) infinite}
+@keyframes twinkle{50%{opacity:.12}}
+
+/* traditions: ornate card backs */
+.face.back{background:radial-gradient(70% 60% at 50% 40%,#3A0A14,#120709)!important}
+.face.back .back-art{position:absolute;inset:10px;border:1px solid rgba(226,178,96,.45);display:grid;place-items:center}
+.face.back .back-art::before{content:"";position:absolute;inset:6px;border:1px solid rgba(226,178,96,.2)}
+.face.back .back-art svg{width:60%;color:var(--candle);opacity:.85}
+.face.back span{position:absolute!important;bottom:16%;font-size:56px!important}
+
+/* waltz: LED dance floor */
+.floor{left:-20%;right:-20%;bottom:-6vh;height:46vh;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(120,170,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.25) 1px,transparent 1px);background-size:70px 70px;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%)}
+.floor i{position:absolute;width:70px;height:70px;background:rgba(200,16,46,.35);box-shadow:0 0 30px rgba(240,58,82,.5);opacity:0;animation:tile 3s ease-in-out infinite}
+@keyframes tile{0%,100%{opacity:0}40%,60%{opacity:1}}
+
+/* family: candle-lit frame */
+.fade.orn-frame{box-shadow:0 0 0 1px rgba(226,178,96,.3),0 40px 90px rgba(0,0,0,.6)}
+.quote-script{font-family:var(--goth);font-size:clamp(30px,3vw,48px);color:var(--candle);text-align:center;margin-top:5vh;opacity:.9}
+
+/* toast: bubbles */
+.bubbles{inset:0;z-index:2;overflow:hidden}
+.bubbles i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;border:1px solid rgba(255,220,180,.6);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),transparent 60%);animation:rise var(--d) linear var(--delay) infinite}
+@keyframes rise{to{transform:translate(var(--x),-80vh);opacity:0}}
+.salud{position:absolute;right:4vw;top:-4vh;font-family:var(--goth);font-size:clamp(60px,8vw,140px);color:var(--candle);transform:rotate(-8deg);z-index:3;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+
+/* thriller: graveyard + rising hands */
+.graveyard{left:0;right:0;bottom:0;height:34vh;z-index:0;color:#140608}
+.graveyard svg{width:100%;height:100%;display:block}
+.hand{position:absolute;bottom:-10px;width:clamp(40px,5vw,70px);color:#1a0a0c;z-index:3}
+.thriller-moon{right:8vw;top:8vh;width:min(22vw,260px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffe8e0,#ff9a8a 50%,#c8102e 80%);box-shadow:0 0 120px 30px rgba(200,16,46,.35);opacity:.85}
+.thriller{text-shadow:0 0 0 transparent}
+.drip-title{display:block;width:min(80vw,1000px);height:60px;margin:-40px auto 4vh;color:var(--blood-text)}
+
+/* hora loca: lasers */
+.lasers{inset:0;overflow:hidden}
+.lasers i{position:absolute;left:50%;top:-10%;width:2px;height:140%;transform-origin:50% 0;background:linear-gradient(var(--c),transparent 80%);box-shadow:0 0 12px var(--c);opacity:.5;animation:laser var(--d) ease-in-out infinite alternate}
+@keyframes laser{from{transform:rotate(var(--a1))}to{transform:rotate(var(--a2))}}
+
+/* finale */
+.finale-moon{left:50%;top:6vh;width:min(70vw,820px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(200,16,46,.22),transparent 65%)}
+.end-candles{display:flex;justify-content:center;gap:clamp(30px,6vw,90px);align-items:flex-end;height:120px;margin:4vh 0 0}
+.fin{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--mist);margin-top:3vh}
+
+@media (max-width:899px){
+  .numeral{font-size:56vw;top:2vh}
+  .curtain{width:8vw}
+  .candles{height:100px}
+  .candle:nth-child(n+4){display:none}
+  .salud{right:16px;top:-2vh}
+  .rose-draw{display:none}
+  .web{width:42vw}
+  .marquee15,.bulb-dots{display:none}
+  .lantern{display:none}
+  .letter-card{padding:4vh 18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bat,.flash,.rose-window,.beams,.flag,.spider,.skull,.floor i,.bubbles i,.lasers i,.bulb-dots,.candle::before,.candle::after,.scroll-cue i{animation:none!important}
+}
+
+/* keep rounded photos rounded, and move the stained-glass sweep onto its own layer */
+#main .ph::after{border-radius:inherit}
+.wax svg{width:100%;height:100%;display:block}
+.glass > .orn-frame{min-width:0}
+.sweep{position:absolute;inset:-20%;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,80,90,.22) 42%,rgba(226,178,96,.25) 48%,rgba(90,120,255,.18) 54%,transparent 62%);mix-blend-mode:screen;transform:translateX(-60%);animation:sweep 7s ease-in-out infinite}
+
+/* --- pass 2 fixes --- */
+.focus{align-items:start}
+.thriller-moon{right:5vw;top:5vh;width:min(13vw,170px)}
+#surprise{padding-bottom:36vh}
+.horizon{left:0;right:0;bottom:0;height:48vh;background:radial-gradient(65% 75% at 50% 100%,rgba(200,16,46,.55),rgba(120,8,24,.2) 55%,transparent 75%)}
+.graveyard{color:#040203;height:30vh}
+.hand{color:#040203;filter:drop-shadow(0 0 10px rgba(200,16,46,.35))}
+.hero-in .xv,.hero-in p{text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 30px rgba(0,0,0,.6)}

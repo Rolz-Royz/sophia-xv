@@ -1,0 +1,370 @@
+{
+ "project": {
+  "name": "Sophia",
+  "tag": "XV Años · October 31 · Thank-you site · Storyboard v1",
+  "subtitle": "A haunted night in red — the day, in order",
+  "hero": "E8326",
+  "storageKey": "sophia-sb",
+  "imgBase": "../img/draft/",
+  "legend": [
+   "21 parts",
+   "Morning · Church · Portraits · Party",
+   "Church shots use the color edits"
+  ],
+  "sources": {
+   "E": "Edits",
+   "C": "Church edit",
+   "*": "DOE"
+  },
+  "folders": {
+   "E": "C:/Users/Rodri/Downloads/SOPHIA 2   MID QUALITY/Edits/238A{n}.jpg",
+   "C": "C:/Users/Rodri/Downloads/SOPHIA 2   MID QUALITY/Church_Color_Edits/Sophia-{n}.jpg",
+   "*": "C:/Users/Rodri/Downloads/SOPHIA 2   MID QUALITY/DOE/Sophia-{n3}.jpg"
+  }
+ },
+ "parts": [
+  {
+   "id": "portraits",
+   "t": "The portraits",
+   "es": "Los retratos",
+   "when": "Before the day · castle session",
+   "src": "Edits",
+   "lead": "E8326",
+   "alts": [
+    "E8290",
+    "E8231",
+    "E8309",
+    "E8344",
+    "E8276"
+   ],
+   "note": "Cover / hero. Castle + red gown sets the dark-fairytale tone.",
+   "fx": "Opens behind a wax-sealed black envelope; castle photo fades up through fog, SOPHIA in gothic letters."
+  },
+  {
+   "id": "details",
+   "t": "The details",
+   "es": "Los detalles",
+   "when": "Morning · at home",
+   "src": "DOE 2–14, 33–39",
+   "lead": "7",
+   "alts": [
+    "2",
+    "9",
+    "11",
+    "34",
+    "38"
+   ],
+   "note": "Dress on the mannequin, money bouquet, boots, jewelry, gift bags.",
+   "fx": "Candle-lit flat-lay grid; each item flickers in like a lit candle."
+  },
+  {
+   "id": "glam",
+   "t": "Getting ready",
+   "es": "Arreglándose",
+   "when": "Morning · at home",
+   "src": "DOE 15–56",
+   "lead": "22",
+   "alts": [
+    "15",
+    "41",
+    "49",
+    "53",
+    "47"
+   ],
+   "note": "Hair, crown, earrings, makeup.",
+   "fx": "Mirror reveal: blurred to sharp as you scroll, lipstick-red wipe."
+  },
+  {
+   "id": "dressed",
+   "t": "In the dress",
+   "es": "Ya con el vestido",
+   "when": "Morning · at home",
+   "src": "DOE 58–77",
+   "lead": "69",
+   "alts": [
+    "63",
+    "71",
+    "75",
+    "25",
+    "77"
+   ],
+   "note": "First look in the red gown, with mom and dad.",
+   "fx": "Full-height portrait with the gown spreading in from the bottom."
+  },
+  {
+   "id": "chambelanes",
+   "t": "Gifts for her chambelanes",
+   "es": "Regalos a sus chambelanes",
+   "when": "Morning · at home",
+   "src": "DOE 79–118",
+   "lead": "99",
+   "alts": [
+    "79",
+    "87",
+    "108",
+    "117",
+    "113"
+   ],
+   "note": "She gifted each chambelán a box: one card per chambelán.",
+   "fx": "Gift boxes that open one by one on scroll (one per chambelán)."
+  },
+  {
+   "id": "leaving",
+   "t": "Off to church",
+   "es": "Rumbo a la iglesia",
+   "when": "Noon · outside the house",
+   "src": "DOE 119–133",
+   "lead": "124",
+   "alts": [
+    "120",
+    "130",
+    "133",
+    "127"
+   ],
+   "note": "Court outside the house, dress flying in the wind.",
+   "fx": "Horizontal strip, wind-blown dress parallax."
+  },
+  {
+   "id": "mass",
+   "t": "The Mass",
+   "es": "La misa",
+   "when": "Church",
+   "src": "Church color edits (not DOE)",
+   "lead": "C40",
+   "alts": [
+    "C60",
+    "C96",
+    "C110",
+    "C166",
+    "C194"
+   ],
+   "note": "The ceremony at the cathedral, with her court in the pews and her parents beside her.",
+   "fx": "Stained-glass light sweep over the color-corrected church photos."
+  },
+  {
+   "id": "church-portraits",
+   "t": "At the altar",
+   "es": "En el altar",
+   "when": "After Mass · inside the church",
+   "src": "DOE 134–145, 366–391",
+   "lead": "387",
+   "alts": [
+    "140",
+    "366",
+    "375",
+    "382",
+    "144"
+   ],
+   "note": "Portraits at the altar with family and court.",
+   "fx": "Arched frames like church windows."
+  },
+  {
+   "id": "mariachi",
+   "t": "Mariachi on the steps",
+   "es": "Mariachi en las escaleras",
+   "when": "After Mass · outside",
+   "src": "DOE 392–440",
+   "lead": "397",
+   "alts": [
+    "400",
+    "408",
+    "432",
+    "436"
+   ],
+   "note": "Serenade at the church door.",
+   "fx": "Sound-wave line synced to the background song."
+  },
+  {
+   "id": "staircase",
+   "t": "The grand staircase",
+   "es": "La gran escalinata",
+   "when": "Afternoon · portraits",
+   "src": "DOE 454–486",
+   "lead": "484",
+   "alts": [
+    "454",
+    "470",
+    "476",
+    "479",
+    "468"
+   ],
+   "note": "Marble staircase, top-down dress shot (476) is a showstopper.",
+   "fx": "Vertical parallax down the stairs; top-down dress shot spins slowly."
+  },
+  {
+   "id": "decor",
+   "t": "A haunted night",
+   "es": "Una noche embrujada",
+   "when": "Evening · the venue",
+   "src": "DOE 487–529",
+   "lead": "523",
+   "alts": [
+    "491",
+    "498",
+    "510",
+    "517",
+    "505"
+   ],
+   "note": "Halloween decor: skulls, red roses, candelabras, the cake.",
+   "fx": "Fog layer + candle flicker + floating skulls/roses; the haunted centerpiece."
+  },
+  {
+   "id": "entrance",
+   "t": "The grand entrance",
+   "es": "La gran entrada",
+   "when": "Evening · reception",
+   "src": "DOE 530–546",
+   "lead": "545",
+   "alts": [
+    "533",
+    "541",
+    "544"
+   ],
+   "note": "Her entrance with the court.",
+   "fx": "Doors open (two panels slide away) to reveal the entrance."
+  },
+  {
+   "id": "throne",
+   "t": "The throne & dinner",
+   "es": "El trono y la cena",
+   "when": "Evening",
+   "src": "DOE 547–568",
+   "lead": "548",
+   "alts": [
+    "551",
+    "558",
+    "565"
+   ],
+   "note": "SOPHIA backdrop with skulls, dinner buffet.",
+   "fx": "Spotlight following the cursor over a dark scene."
+  },
+  {
+   "id": "guests",
+   "t": "With every guest",
+   "es": "Con cada invitado",
+   "when": "Evening · the 15 wall",
+   "src": "DOE 569–622",
+   "lead": "572",
+   "alts": [
+    "589",
+    "603",
+    "613",
+    "621"
+   ],
+   "note": "Photos with family and friends at the giant 15.",
+   "fx": "Polaroid wall guests can drag around (find yourself)."
+  },
+  {
+   "id": "traditions",
+   "t": "The traditions",
+   "es": "Las tradiciones",
+   "when": "Evening · at the throne",
+   "src": "DOE 623–680",
+   "lead": "657",
+   "alts": [
+    "641",
+    "663",
+    "666",
+    "674"
+   ],
+   "note": "Gifts, shoes and crown at the throne.",
+   "fx": "Numbered ritual cards that flip."
+  },
+  {
+   "id": "waltz",
+   "t": "The waltz",
+   "es": "El vals",
+   "when": "Evening",
+   "src": "DOE 681–766",
+   "lead": "702",
+   "alts": [
+    "686",
+    "710",
+    "731",
+    "745"
+   ],
+   "note": "Waltz with the court on the light-up floor.",
+   "fx": "Stacked cards that turn like a dance, light-up floor glow."
+  },
+  {
+   "id": "family-dances",
+   "t": "Dancing with family",
+   "es": "Bailes en familia",
+   "when": "Evening",
+   "src": "DOE 767–876",
+   "lead": "768",
+   "alts": [
+    "790",
+    "805",
+    "846",
+    "868"
+   ],
+   "note": "Mom, dad, grandparents.",
+   "fx": "Soft crossfade slideshow, one dance per slide."
+  },
+  {
+   "id": "court",
+   "t": "The toast & the court",
+   "es": "El brindis y la corte",
+   "when": "Evening",
+   "src": "DOE 877–928",
+   "lead": "926",
+   "alts": [
+    "880",
+    "899",
+    "920"
+   ],
+   "note": "Toast with family and the court in red.",
+   "fx": "Wide group panorama pinned while it pans."
+  },
+  {
+   "id": "surprise",
+   "t": "Surprise dance: Thriller & more",
+   "es": "Baile sorpresa: Thriller y más",
+   "when": "Night",
+   "src": "DOE 929–1053",
+   "lead": "946",
+   "alts": [
+    "960",
+    "1016",
+    "1046",
+    "1053",
+    "1004"
+   ],
+   "note": "Red outfit, smoke, charro capes. Needs confirming which shots are Thriller.",
+   "fx": "Strobe cuts + red glitch letters THRILLER; zombie-walk stagger."
+  },
+  {
+   "id": "horaloca",
+   "t": "Hora loca",
+   "es": "Hora loca",
+   "when": "Night",
+   "src": "DOE 1054–1193",
+   "lead": "1101",
+   "alts": [
+    "1087",
+    "1069",
+    "1130",
+    "1146",
+    "1178"
+   ],
+   "note": "Glow tubes, the nun, Scream, the robot.",
+   "fx": "Glow-tube trails following the pointer, bento grid of chaos."
+  },
+  {
+   "id": "finale",
+   "t": "The masked finale",
+   "es": "El final enmascarado",
+   "when": "End of the night",
+   "src": "DOE 1194–1204",
+   "lead": "1199",
+   "alts": [
+    "1196",
+    "1201",
+    "1204"
+   ],
+   "note": "Masked group photo to close the night.",
+   "fx": "Masks pop in, then GRACIAS in blood-red gothic letters, confetti of rose petals."
+  }
+ ]
+}

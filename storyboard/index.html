@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Sophia XV · Storyboard</title>
+<title>Storyboard</title>
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="googlebot" content="noindex, nofollow, noimageindex">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B0708'/><text x='50' y='72' font-size='66' text-anchor='middle' fill='%23C8102E' font-family='serif'>S</text></svg>">
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* ---------- header ---------- */
 header.hero{position:relative;z-index:2;min-height:92vh;display:grid;place-items:center;text-align:center;padding:12vh 16px 8vh;overflow:hidden}
-.hero-bg{position:absolute;inset:0;background:url(img/draft/E8326.jpg) center 40%/cover;filter:brightness(.38) saturate(1.1);transform:scale(1.08);animation:breathe 18s ease-in-out infinite alternate}
+.hero-bg{position:absolute;inset:0;background:center 40%/cover;filter:brightness(.38) saturate(1.1);transform:scale(1.08);animation:breathe 18s ease-in-out infinite alternate}
 @keyframes breathe{to{transform:scale(1)}}
 header.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 50%,transparent,rgba(11,7,8,.95)),linear-gradient(transparent 60%,var(--night))}
 .hero-in{position:relative;z-index:2}
@@ -117,11 +117,11 @@ footer b{color:var(--candle)}
 <header class="hero">
   <div class="hero-bg"></div>
   <div class="hero-in">
-    <div class="tag">XV Años · October 31 · Thank-you site · Storyboard v1</div>
-    <h1>Sophia</h1>
-    <div class="sub">A haunted night in red — the day, in order</div>
+    <div class="tag" id="pTag"></div>
+    <h1 id="pName"></h1>
+    <div class="sub" id="pSub"></div>
     <p class="brief">This is the <b>rough draft</b> of how the thank-you site will flow, in the order the day happened. Each part shows a <b>lead photo</b>, a few alternates, the source range in the photo folders, and the <b>planned animation</b> for the final site. Tap an alternate to try it as the lead, then mark each part <b>Keep</b>, <b>Change</b> or <b>Cut</b>. At the bottom you can copy all your decisions in one go.</p>
-    <div class="legend"><span>21 parts</span><span>Morning · Church · Portraits · Party</span><span>Church shots use the color edits</span></div>
+    <div class="legend" id="pLegend"></div>
   </div>
 </header>
 
@@ -136,18 +136,25 @@ footer b{color:var(--candle)}
   <button class="btn" id="copyBtn">Copy my picks</button>
 </section>
 
-<footer>Sophia · XV · Storyboard draft &nbsp;·&nbsp; <b>REGO Agency</b></footer>
+<footer><span id="pFoot"></span> &nbsp;·&nbsp; <b>REGO Agency</b></footer>
 
 <script>
 (async () => {
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const fileName = k => { const src = window.__P.sources[k[0]]; return src ? src + ' ' + k.slice(1) : window.__P.sources['*'] + ' ' + k; };
 const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV'];
-const fileName = k => k.startsWith('E') ? 'Edits/238A' + k.slice(1) : k.startsWith('C') ? 'Church edit ' + k.slice(1) : 'DOE ' + k;
-let state = {}; try { state = JSON.parse(localStorage.getItem('sophia-sb') || '{}'); } catch (e) {}
-const save = () => { try { localStorage.setItem('sophia-sb', JSON.stringify(state)); } catch (e) {} renderOut(); };
-
-const picks = await fetch('picks.json').then(r => r.json());
+// project + parts come from storyboard.json; photo keys use a one-letter prefix per source folder
+const data = await fetch('storyboard.json').then(r => r.json());
+const P = data.project, picks = data.parts; window.__P = P;
+const IMG = P.imgBase || 'img/draft/';
+document.title = P.name + ' · Storyboard';
+$('#pTag').textContent = P.tag; $('#pName').textContent = P.name; $('#pSub').textContent = P.subtitle;
+$('#pLegend').innerHTML = (P.legend || []).map(t => '<span>' + t + '</span>').join('');
+$('#pFoot').textContent = P.name + ' · Storyboard draft';
+$('.hero-bg').style.backgroundImage = 'url(' + IMG + P.hero + '.jpg)';
+let state = {}; try { state = JSON.parse(localStorage.getItem(P.storageKey) || '{}'); } catch (e) {}
+const save = () => { try { localStorage.setItem(P.storageKey, JSON.stringify(state)); } catch (e) {} renderOut(); };
 const tl = $('#timeline'), jr = $('#jumpRow');
 
 picks.forEach((s, i) => {
@@ -162,9 +169,9 @@ picks.forEach((s, i) => {
         <div class="meta"><b>${s.when}</b><br>${s.src}</div>
       </div>
       <div class="board">
-        <div class="lead"><img src="img/draft/${st.lead}.jpg" alt="" loading="lazy"><span class="lbl">Lead</span><span class="file">${fileName(st.lead)}</span></div>
+        <div class="lead"><img src="${IMG}${st.lead}.jpg" alt="" loading="lazy"><span class="lbl">Lead</span><span class="file">${fileName(st.lead)}</span></div>
         <div class="side">
-          <div class="alts">${[s.lead, ...s.alts].map(a => `<button class="alt" data-k="${a}"><img src="img/draft/${a}.jpg" alt="" loading="lazy"><span>${a}</span></button>`).join('')}</div>
+          <div class="alts">${[s.lead, ...s.alts].map(a => `<button class="alt" data-k="${a}"><img src="${IMG}${a}.jpg" alt="" loading="lazy"><span>${a}</span></button>`).join('')}</div>
           <div class="card"><h4>What happened</h4><p>${s.note}</p></div>
           <div class="card fx"><h4>Planned for the final site</h4><p>${s.fx}</p></div>
           <div class="vote">${['keep', 'change', 'cut'].map(v => `<button data-v="${v}" class="${st.vote === v ? 'on' : ''}">${v}</button>`).join('')}</div>
@@ -175,7 +182,7 @@ picks.forEach((s, i) => {
   if (st.vote === 'cut') sec.classList.add('cut');
   $$('.alt', sec).forEach(b => b.addEventListener('click', () => {
     const img = $('.lead img', sec); img.style.opacity = 0;
-    setTimeout(() => { img.src = `img/draft/${b.dataset.k}.jpg`; img.style.opacity = 1; }, 200);
+    setTimeout(() => { img.src = `${IMG}${b.dataset.k}.jpg`; img.style.opacity = 1; }, 200);
     $('.lead .file', sec).textContent = fileName(b.dataset.k);
     st.lead = b.dataset.k; save();
   }));
@@ -188,7 +195,7 @@ picks.forEach((s, i) => {
 });
 
 function renderOut() {
-  $('#out').textContent = 'Sophia XV — storyboard picks\n\n' + picks.map((s, i) => {
+  $('#out').textContent = P.name + ' — storyboard picks\n\n' + picks.map((s, i) => {
     const st = state[s.id] || {};
     return `${ROMAN[i]}. ${s.t} — lead: ${fileName(st.lead || s.lead)}${st.vote ? ' — ' + st.vote.toUpperCase() : ''}`;
   }).join('\n');

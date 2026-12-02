@@ -126,3 +126,14 @@ html,body{background:var(--night)}
   .lname{font-size:12px}
   .lnum{font-size:18px}
 }
+
+/* ---------- no sideways scrolling: the page is exactly as wide as the screen ---------- */
+/* decorations (numerals, rose window, light rays) used to poke out a few px and widen the page on phones */
+html{overflow-x:hidden}
+html,body{max-width:100%}
+.sec,.divider{overflow-x:hidden}
+#portraits,#entrance,#waltz{overflow-x:visible}
+@supports (overflow:clip){.sec,.divider,#portraits,#entrance,#waltz{overflow-x:clip}}
+.rays{left:0;right:0}
+.rose-window{right:0}
+@media (max-width:899px){.numeral{right:0}}

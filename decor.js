@@ -70,10 +70,10 @@ document.addEventListener('sophia:render', e => {
   const mood = (id, m) => { const s = sec(id); if (s) s.classList.add('mood-' + m); };
 
   /* ----- global: section moods, damask, giant numerals ----- */
-  [['letter', 'crypt'], ['details', 'velvet'], ['glam', 'crypt'], ['dressed', 'blood'], ['chambelanes', 'velvet'], ['leaving', 'night'],
+  [['letter', 'crypt'], ['details', 'velvet'], ['glam', 'crypt'], ['dressed', 'blood'], ['family-home', 'church'], ['chambelanes', 'velvet'], ['leaving', 'night'],
    ['mass', 'church'], ['church-portraits', 'church'], ['mariachi', 'night'], ['staircase', 'crypt'], ['throne', 'velvet'],
    ['guests', 'crypt'], ['traditions', 'blood'], ['waltz', 'night'], ['family-dances', 'velvet'], ['court', 'crypt']].forEach(([id, m]) => mood(id, m));
-  ['details', 'chambelanes', 'throne', 'family-dances', 'letter'].forEach(id => sec(id) && sec(id).prepend(el('<div class="dec damask"></div>')));
+  ['details', 'family-home', 'chambelanes', 'throne', 'family-dances', 'letter'].forEach(id => sec(id) && sec(id).prepend(el('<div class="dec damask"></div>')));
   $$('#main > section').forEach(s => {
     if (!$('.head', s) || ['waltz', 'mariachi'].includes(s.id)) return;
     const i = idx(s.id); if (i < 0) return;
@@ -285,6 +285,12 @@ function animate() {
   /* thriller: hands rise out of the graveyard */
   document.querySelectorAll('#hands .hand').forEach((h, i) => gsap.to(h, { y: () => -h.offsetHeight * R(.35, .75), duration: 1.4, ease: 'back.out(1.6)', delay: i * .12, scrollTrigger: { trigger: '#surprise', start: 'top 40%' } }));
   gsap.fromTo('.thriller-moon', { yPercent: 40 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#surprise', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* family portraits swing on their nails, then settle */
+  document.querySelectorAll('.gport').forEach((g, i) => {
+    gsap.set(g, { rotate: i % 2 ? 9 : -9, opacity: 0, y: -40 });
+    gsap.to(g, { rotate: 0, opacity: 1, y: 0, duration: 2.4, delay: (i % 3) * .15, ease: 'elastic.out(1,.3)', scrollTrigger: { trigger: g, start: 'top 88%' } });
+  });
 
   /* staircase XV and the toast */
   gsap.fromTo('.big-xv', { scale: .8, opacity: 0 }, { scale: 1, opacity: 1, ease: 'none', scrollTrigger: { trigger: '#staircase', start: 'top bottom', end: 'center center', scrub: true } });

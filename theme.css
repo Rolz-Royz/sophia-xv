@@ -305,3 +305,25 @@
 .gift{aspect-ratio:auto}
 .gift .ph{height:auto}
 .candles{margin-top:6px}
+
+/* =========================================================
+   Mi familia — haunted-manor portrait gallery
+   ========================================================= */
+.gallery-wall{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:3.4vw;align-items:center;padding-top:60px}
+.gport{position:relative;margin:0;padding:14px;background:linear-gradient(135deg,#5e3f15,#e2b260 22%,#8a6424 46%,#f3d48e 68%,#6b4a1c);box-shadow:0 34px 70px rgba(0,0,0,.65),inset 0 0 0 2px rgba(0,0,0,.35);transform-origin:50% -60px}
+.gport::before{content:"";position:absolute;left:50%;top:-60px;width:44%;height:60px;transform:translateX(-50%);background:linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(226,178,96,.65) 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1px),rgba(226,178,96,.65) 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat}
+.gport::after{content:"";position:absolute;left:50%;top:-68px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fbe7b0,#8a6424)}
+.gport .ph{box-shadow:inset 0 0 0 3px #1a0e06}
+.gport.main{padding:20px}
+.plaque{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);z-index:3;white-space:nowrap;font-family:var(--goth);font-size:22px;color:#2a1808;background:linear-gradient(#f0d595,#a8833e);padding:4px 18px;border-radius:2px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.gallery-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4vw;margin-top:16vh;align-items:center}
+.gallery-row .gport{padding:10px}
+@media (max-width:899px){
+  .gallery-wall{grid-template-columns:1fr 1fr;gap:80px 14px;padding-top:50px}
+  .gallery-wall .main{grid-column:1/-1;order:-1}
+  .gport{padding:8px}.gport.main{padding:12px}
+  .plaque{font-size:17px;bottom:-32px;padding:3px 12px}
+  .gallery-row{grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12vh}
+  .gallery-row .gport{padding:5px}
+  .gallery-row .gport::before,.gallery-row .gport::after{display:none}
+}

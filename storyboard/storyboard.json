@@ -83,13 +83,30 @@
    "lead": "69",
    "alts": [
     "63",
+    "77",
     "71",
     "75",
-    "25",
-    "77"
+    "25"
    ],
    "note": "First look in the red gown, with mom and dad.",
    "fx": "Full-height portrait with the gown spreading in from the bottom."
+  },
+  {
+   "id": "family-home",
+   "t": "My family",
+   "es": "Mi familia",
+   "when": "Morning · at home",
+   "src": "DOE 63–81, 117–118",
+   "lead": "80",
+   "alts": [
+    "73",
+    "117",
+    "75",
+    "68",
+    "118"
+   ],
+   "note": "Sophia with her dad (black suit), the lady in the black dress, and her brothers in red shirts.",
+   "fx": "Haunted-manor portrait gallery: gilded frames hanging on wires, brass name plaques, frames swing into place."
   },
   {
    "id": "chambelanes",
@@ -424,6 +441,10 @@
    1400,
    934
   ],
+  "68": [
+   1400,
+   934
+  ],
   "69": [
    1400,
    934
@@ -431,6 +452,10 @@
   "71": [
    1400,
    934
+  ],
+  "73": [
+   935,
+   1400
   ],
   "75": [
    1400,
@@ -441,6 +466,10 @@
    1400
   ],
   "79": [
+   1400,
+   934
+  ],
+  "80": [
    1400,
    934
   ],
@@ -477,6 +506,10 @@
    934
   ],
   "117": [
+   1400,
+   934
+  ],
+  "118": [
    1400,
    934
   ],

@@ -110,6 +110,24 @@
         ],
         "createdAt": "2026-12-01T23:55:32.708Z",
         "reason": "Claude: single hero word 'Sophia' shaded as dripping blood-red in the haunted theme; user asked for a much more impactful opening"
+      },
+      {
+        "rule": "codex-grid-background",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T01:28:07.823Z",
+        "reason": "Claude: the grid is the literal LED dance floor under the waltz photos (the venue had a light-up floor)"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T01:28:08.050Z",
+        "reason": "Claude: stripes are literal objects — velvet curtain folds at the throne and gift ribbons"
       }
     ]
   }

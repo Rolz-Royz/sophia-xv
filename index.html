@@ -362,7 +362,8 @@ const root = document.documentElement;
 const ROMAN = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
 
 /* Photos come from the storyboard, so picks made there flow into the site. */
-const { parts } = await fetch('storyboard/storyboard.json').then(r => r.json());
+const data = await fetch('storyboard/storyboard.json').then(r => r.json());
+const { parts } = data;
 const P = Object.fromEntries(parts.map(p => [p.id, p]));
 const pics = id => [P[id].lead, ...P[id].alts];
 const img = (k, cls = '', extra = '') => `<div class="ph ${cls}" ${extra}><img src="img/draft/${k}.jpg" data-lb alt="" loading="lazy"></div>`;
@@ -392,7 +393,7 @@ S.push(`<section class="sec" id="glam">${head('glam', idx('glam'), t('Getting <e
 S.push(`<section class="sec" id="dressed">${head('dressed', idx('dressed'), t('In the <em>dress</em>', 'Con el <em>vestido</em>'), t('Mom and dad saw me first.', 'Mis papás me vieron primero.'))}
   <div class="tall">${[P.dressed.alts[0], P.dressed.lead, P.dressed.alts[1]].map(k => img(k)).join('')}</div></section>`);
 S.push(`<section class="sec" id="chambelanes">${head('chambelanes', idx('chambelanes'), t('Gifts for my <em>chambelanes</em>', 'Regalos a mis <em>chambelanes</em>'), t('Thank you for standing by me, every step.', 'Gracias por acompañarme en cada paso.'))}
-  <div class="gifts">${pics('chambelanes').slice(0, 5).map((k, i) => `<div class="gift ${i === 0 ? 'wide' : ''}">${img(k)}<div class="lid"><span>${ROMAN[i]}</span></div></div>`).join('')}</div></section>`);
+  <div class="gifts">${pics('chambelanes').map((k, i) => `<figure class="gift">${img(k)}<div class="lid"><span>${ROMAN[i]}</span></div><figcaption>${t('Chambelán', 'Chambelán')} ${ROMAN[i]}</figcaption></figure>`).join('')}</div></section>`);
 S.push(`<section class="sec" id="leaving">${head('leaving', idx('leaving'), t('Off to <em>church</em>', 'Rumbo a la <em>iglesia</em>'), t('And off we went, dress flying in the wind.', 'Y nos fuimos, con el vestido volando al viento.'))}
   <div class="strip">${pics('leaving').map(k => img(k)).join('')}</div></section>`);
 S.push(`<section class="sec" id="mass">${head('mass', idx('mass'), t('The <em>Mass</em>', 'La <em>misa</em>'), t('Thank you for every prayer.', 'Gracias por cada oración.'))}
@@ -436,7 +437,7 @@ S.push(`<section class="sec" id="finale"><canvas id="petals"></canvas>
   <p>${t('Your presence was the most beautiful gift. This haunted night will live in my heart forever.', 'Su presencia fue el regalo más bonito. Esta noche embrujada vivirá para siempre en mi corazón.')}</p>
   <div class="sig">Sophia</div></section>`);
 $('#main').innerHTML = S.join('\n');
-document.dispatchEvent(new CustomEvent('sophia:render', { detail: { parts, P, ROMAN, idx, t } }));
+document.dispatchEvent(new CustomEvent('sophia:render', { detail: { parts, P, ROMAN, idx, t, sizes: data.sizes || {} } }));
 $$('#main > section').forEach(s => { const p = P[s.id]; if (p) s.dataset.name = p.t; });
 
 /* ---------- language ---------- */
@@ -542,7 +543,7 @@ const fades = $$('#fade .ph'), dots = $$('#dots i'); let fi = 0;
 setInterval(() => { fades[fi].classList.remove('on'); dots[fi].classList.remove('on'); fi = (fi + 1) % fades.length; fades[fi].classList.add('on'); dots[fi].classList.add('on'); }, 4200);
 
 /* court: wide pan */
-gsap.fromTo('#panImg', { xPercent: 0 }, { xPercent: -33, ease: 'none', scrollTrigger: { trigger: '.pan', start: 'top bottom', end: 'bottom top', scrub: true } });
+gsap.fromTo('#panImg img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.pan', start: 'top bottom', end: 'bottom top', scrub: true } });
 
 /* surprise: strobe flashes as the photos cut in */
 ScrollTrigger.create({ trigger: '.strobe-grid', start: 'top 70%', once: true, onEnter: () => {

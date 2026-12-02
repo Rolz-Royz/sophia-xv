@@ -258,3 +258,50 @@
 .heartbeat{mix-blend-mode:screen;width:min(64vw,820px);background:radial-gradient(closest-side,rgba(200,16,46,.3),transparent)}
 #heroMoon{opacity:.55;width:min(34vw,420px);top:3%}
 .hero-stage{width:100%;left:0}
+
+/* =========================================================
+   Whole photos: frames follow each photo's own proportions (--ar,
+   set by decor.js from storyboard.json sizes) so nothing is cropped.
+   ========================================================= */
+.candle-grid,#decor .bento,#horaloca .bento,.strobe-grid{display:block;columns:3;column-gap:12px}
+.candle-grid .ph,#decor .bento .ph,#horaloca .bento .ph,.strobe-grid .ph{break-inside:avoid;margin:0 0 12px;height:auto;aspect-ratio:var(--ar,1.5)}
+.focus .side{align-content:start}
+.focus .side .ph,.tall .ph,.tall .ph:nth-child(2),.glass .side .ph,.duo .mini .ph,.stairs .ph:not(.spin),.pol .ph,.finale-row .ph,.spot-row .ph,.gift .ph,.strip .ph{aspect-ratio:var(--ar,1.5)}
+.glass .side{align-content:start}
+.duo .mini{align-items:start}
+.finale-row{align-items:center}
+.arches{align-items:end}
+.arches .ph{aspect-ratio:var(--ar,.67);border-radius:50% 50% 6px 6px/34% 34% 6px 6px}
+.arches .ph:nth-child(2){transform:translateY(-4vh)}
+#letter .ph{height:auto;max-height:none;aspect-ratio:var(--ar,.67)}
+.flip-in{aspect-ratio:var(--ar,.75)}
+.fade{aspect-ratio:3/2}
+.pan{height:auto;overflow:hidden}
+.pan .ph{width:100%;height:auto;aspect-ratio:var(--ar,1.5)}
+.strip .ph{width:auto}
+
+/* chambelanes: six boxes, one per chambelán */
+.gifts{grid-template-columns:repeat(3,1fr);gap:22px 18px}
+.gift{position:relative;margin:0}
+.gift .lid{inset:0 0 auto 0;height:auto;aspect-ratio:var(--ar,1.5)}
+.gift figcaption{margin-top:10px;font-family:var(--goth);font-size:24px;color:var(--candle);text-align:center}
+
+/* entrance on tall screens: whole photo over a blurred copy */
+@media (max-aspect-ratio:1/1){
+  .door-stage > .ph{background:#050203}
+  .door-stage > .ph::before{content:"";position:absolute;inset:-30px;background:var(--src) center/cover;filter:blur(22px) brightness(.45)}
+  .door-stage > .ph img{position:relative;object-fit:contain}
+}
+
+@media (max-width:899px){
+  .candle-grid,#decor .bento,#horaloca .bento,.strobe-grid{columns:2;column-gap:8px}
+  .candle-grid .ph,#decor .bento .ph,#horaloca .bento .ph,.strobe-grid .ph{margin-bottom:8px}
+  .gifts{grid-template-columns:1fr 1fr;gap:16px 10px}
+  .gift figcaption{font-size:19px}
+  .gift .lid span{font-size:24px}
+  .gift .lid .bow{width:60px}
+  .arches .ph:nth-child(2){transform:none}
+}
+.gift{aspect-ratio:auto}
+.gift .ph{height:auto}
+.candles{margin-top:6px}

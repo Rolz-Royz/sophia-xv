@@ -58,7 +58,14 @@ const addCorners = node => { node.classList.add('orn-frame'); ['tl', 'tr', 'bl',
 const sealSVG = () => { const s = document.getElementById('sealL'); return s ? s.innerHTML : ''; };
 
 document.addEventListener('sophia:render', e => {
-  const { ROMAN, idx, t } = e.detail;
+  const { ROMAN, idx, t, sizes = {} } = e.detail;
+
+  /* ----- whole photos: every frame takes its photo's real proportions (--ar) ----- */
+  const ratio = im => { const k = ((im.getAttribute('src') || '').match(/draft\/([^/.]+)\.jpg/) || [])[1]; const s = sizes[k]; return s ? (s[0] / s[1]).toFixed(4) : null; };
+  $$('#main .ph').forEach(ph => { const im = $('img', ph); const r = im && ratio(im); if (r) ph.style.setProperty('--ar', r); });
+  $$('.flip-in').forEach(f => { const im = $('.face.front img', f); const r = im && ratio(im); if (r) f.style.setProperty('--ar', r); });
+  // the entrance photo fills the screen; on tall phones it sits whole over a blurred copy of itself
+  const ent = $('.door-stage > .ph'); if (ent) ent.style.setProperty('--src', `url(${$('img', ent).getAttribute('src')})`);
   const sec = id => document.getElementById(id);
   const mood = (id, m) => { const s = sec(id); if (s) s.classList.add('mood-' + m); };
 

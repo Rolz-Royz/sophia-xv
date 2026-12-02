@@ -10,13 +10,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B0708'/><text x='50' y='72' font-size='66' text-anchor='middle' fill='%23C8102E' font-family='serif'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/draft/E8326.jpg">
 <style>
 :root{
   --night:#0B0708; --night-2:#150C0E; --blood:#C8102E; --blood-text:#F03A52; --ember:#5E0715;
   --candle:#E2B260; --bone:#EFE6DA; --mist:#B3A59E;
-  --goth:'Pirata One',serif; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
+  --goth:'Rye',serif; --script:'Pinyon Script',cursive; --serif:'Cormorant Garamond',Georgia,serif; --sans:'Manrope',system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -310,6 +310,7 @@ footer b{color:var(--candle)}
 @media (prefers-reduced-motion:reduce){.grain,.mist-layer,.fog,.petal,.wave i,.glass .lead::after,.spin img,.flick,.thriller::before,.thriller::after{animation:none!important}}
 </style>
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="fiesta.css">
 </head>
 <body class="locked">
 <div class="progress" id="progress"></div>
@@ -366,7 +367,7 @@ const data = await fetch('storyboard/storyboard.json').then(r => r.json());
 const { parts } = data;
 const P = Object.fromEntries(parts.map(p => [p.id, p]));
 const pics = id => [P[id].lead, ...P[id].alts];
-const img = (k, cls = '', extra = '') => `<div class="ph ${cls}" ${extra}><img src="img/draft/${k}.jpg" data-lb alt="" loading="lazy"></div>`;
+const img = (k, cls = '', extra = '') => `<div class="ph ${cls}" ${extra}><img src="img/draft/${k}.jpg" srcset="img/m/${k}.jpg 800w, img/draft/${k}.jpg 1400w" sizes="(max-width: 899px) 60vw, 40vw" data-full="img/draft/${k}.jpg" data-lb alt="" loading="lazy" decoding="async"></div>`;
 const t = (en, es) => `<span class="en">${en}</span><span class="es">${es}</span>`;
 const head = (id, i, h, p) => `<div class="head"><div><div class="no">${ROMAN[i]}</div><h2>${h}</h2></div><p>${p}</p></div>`;
 const idx = id => parts.findIndex(p => p.id === id);
@@ -375,7 +376,7 @@ const idx = id => parts.findIndex(p => p.id === id);
 const S = [];
 S.push(`<section class="sec" id="portraits" data-name="${P.portraits.t}">
   <div class="hero-bg" id="heroBg" style="background-image:url(img/draft/${P.portraits.lead}.jpg)"></div><div class="mist-layer"></div>
-  <div class="hero-in"><div class="xv">XV · ${t('Thank you', 'Gracias')}</div><h1>Sophia</h1><p>${t('A haunted night in red — and you were part of it.', 'Una noche embrujada en rojo — y tú fuiste parte de ella.')}</p></div>
+  <div class="hero-in"><div class="xv">XV · ${t('Thank you', 'Gracias')}</div><h1>Sophia</h1><p>${t('Crowns, calaveras and boots — and you were part of it.', 'Coronas, calaveras y botas — y tú fuiste parte de ella.')}</p></div>
 </section>`);
 S.push(`<section class="sec" id="letter" data-name="${P.portraits.t}">
   ${img(P.portraits.alts[0], 'arch')}
@@ -416,11 +417,11 @@ S.push(`<section class="sec" id="staircase">${head('staircase', idx('staircase')
   <div class="stairs"><div class="col" data-speed=".12">${img(P.staircase.alts[0])}${img(P.staircase.alts[1])}</div>
   <div class="col">${img(P.staircase.lead, 'tall-ph')}${img(P.staircase.alts[2], 'spin')}</div>
   <div class="col" data-speed="-.1">${img(P.staircase.alts[3])}${img(P.staircase.alts[4])}</div></div></section>`);
-S.push(`<section class="sec" id="decor"><div class="fog"></div><div class="petal-host"></div>${head('decor', idx('decor'), t('A <em>haunted</em> night', 'Una noche <em>embrujada</em>'), t('Skulls, red roses and candlelight — welcome to my Halloween.', 'Calaveras, rosas rojas y velas — bienvenidos a mi Halloween.'))}
+S.push(`<section class="sec" id="decor"><div class="fog"></div><div class="petal-host"></div>${head('decor', idx('decor'), t('A night of <em>calaveras</em>', 'Noche de <em>calaveras</em>'), t('Calaveras, red roses and candlelight — my Halloween with a Mexican heart.', 'Calaveras, rosas rojas y velas — mi Halloween con corazón mexicano.'))}
   <div class="bento">${pics('decor').slice(0, 6).map((k, i) => img(k, 'b' + (i + 1) + (i % 2 ? ' flick' : ''))).join('')}</div></section>`);
 S.push(`<section class="sec" id="entrance"><div class="door-stage">${img(P.entrance.lead)}<div class="door l"><span class="knob"></span></div><div class="door r"><span class="knob"></span></div>
   <div class="door-title"><div class="kick">${ROMAN[idx('entrance')]}</div><h2>${t('The grand entrance', 'La gran entrada')}</h2></div></div></section>`);
-S.push(`<section class="sec" id="throne">${head('throne', idx('throne'), t('My <em>throne</em>', 'Mi <em>trono</em>'), t('For one night, the queen of the haunted ball.', 'Por una noche, la reina del baile embrujado.'))}
+S.push(`<section class="sec" id="throne">${head('throne', idx('throne'), t('My <em>throne</em>', 'Mi <em>trono</em>'), t('For one night, a princess on her throne.', 'Por una noche, una princesa en su trono.'))}
   <div class="spot" id="spot">${img(P.throne.lead)}</div><div class="spot-row">${P.throne.alts.slice(0, 3).map(k => img(k)).join('')}</div></section>`);
 const polPos = [[2, 4, -6], [26, 14, 5], [50, 2, -3], [74, 12, 7], [14, 52, 4]];
 S.push(`<section class="sec" id="guests">${head('guests', idx('guests'), t('With every <em>guest</em>', 'Con cada <em>invitado</em>'), t('Thank you for every photo and every hug at the 15.', 'Gracias por cada foto y cada abrazo frente al 15.'))}
@@ -434,15 +435,15 @@ S.push(`<section class="sec" id="family-dances">${head('family-dances', idx('fam
   <div class="fade" id="fade">${pics('family-dances').map((k, i) => img(k, i ? '' : 'on')).join('')}</div><div class="dots" id="dots">${pics('family-dances').map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div></section>`);
 S.push(`<section class="sec" id="court">${head('court', idx('court'), t('A <em>toast</em> to you', 'Un <em>brindis</em> por ustedes'), t('My court, my family, my people.', 'Mi corte, mi familia, mi gente.'))}
   <div class="pan">${img(P.court.lead, '', 'id="panImg"')}</div><div class="pan-row">${P.court.alts.slice(0, 3).map(k => img(k)).join('')}</div></section>`);
-S.push(`<section class="sec" id="surprise"><div class="kick" style="text-align:center">${ROMAN[idx('surprise')]} · ${t('Surprise dance', 'Baile sorpresa')}</div>
-  <div class="thriller" data-t="Thriller">Thriller</div>
+S.push(`<section class="sec" id="surprise"><div class="kick" style="text-align:center">${ROMAN[idx('surprise')]} · ${t('Surprise dance · Thriller & more', 'Baile sorpresa · Thriller y más')}</div>
+  <div class="thriller"><span class="en">Boots on!</span><span class="es">¡Con botas!</span></div>
   <div class="strobe-grid">${pics('surprise').slice(0, 5).map(k => img(k)).join('')}</div></section>`);
 S.push(`<section class="sec" id="horaloca"><canvas id="trails"></canvas>${head('horaloca', idx('horaloca'), t('Hora <em>loca</em>', 'Hora <em>loca</em>'), t('Glow sticks, masks and a dance floor that never emptied. Move your cursor ✦', 'Luces, máscaras y una pista que nunca se vació. Mueve el cursor ✦'))}
   <div class="bento">${pics('horaloca').slice(0, 6).map((k, i) => img(k, 'b' + (i + 1))).join('')}</div></section>`);
 S.push(`<section class="sec" id="finale"><canvas id="petals"></canvas>
   <div class="finale-row">${pics('finale').slice(0, 4).map(k => img(k)).join('')}</div>
   <div class="gracias">${t('Thank you', 'Gracias')}</div>
-  <p>${t('Your presence was the most beautiful gift. This haunted night will live in my heart forever.', 'Su presencia fue el regalo más bonito. Esta noche embrujada vivirá para siempre en mi corazón.')}</p>
+  <p>${t('Your presence was the most beautiful gift. This night will live in my heart forever.', 'Su presencia fue el regalo más bonito. Esta noche vivirá para siempre en mi corazón.')}</p>
   <div class="sig">Sophia</div></section>`);
 $('#main').innerHTML = S.join('\n');
 document.dispatchEvent(new CustomEvent('sophia:render', { detail: { parts, P, ROMAN, idx, t, sizes: data.sizes || {} } }));
@@ -460,7 +461,7 @@ $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.data
 
 /* ---------- petals over the haunted decor ---------- */
 const host = $('.petal-host');
-if (!reduce) for (let i = 0; i < 18; i++) { const p = document.createElement('i'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}%;--s:${10 + Math.random() * 14}px;--d:${9 + Math.random() * 9}s;--delay:${-Math.random() * 16}s;--x:${(Math.random() - .5) * 30}vw;--r:${(Math.random() - .5) * 800}deg`; host.appendChild(p); }
+if (!reduce) for (let i = 0; i < (matchMedia('(max-width:899px)').matches ? 8 : 16); i++) { const p = document.createElement('i'); p.className = 'petal'; p.style.cssText = `left:${Math.random() * 100}%;--s:${10 + Math.random() * 14}px;--d:${9 + Math.random() * 9}s;--delay:${-Math.random() * 16}s;--x:${(Math.random() - .5) * 30}vw;--r:${(Math.random() - .5) * 800}deg`; host.appendChild(p); }
 
 $('#sealR').innerHTML = $('#sealL').innerHTML;
 initLightbox();
@@ -473,7 +474,8 @@ if (!window.gsap) {
 gsap.registerPlugin(ScrollTrigger, Draggable);
 
 let lenis = null;
-if (window.Lenis && !reduce) {
+ScrollTrigger.config({ ignoreMobileResize: true });
+if (window.Lenis && !reduce && matchMedia('(pointer:fine)').matches) {
   lenis = new Lenis({ lerp: .09 }); lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); lenis.stop();
 }
@@ -617,8 +619,8 @@ mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', () => {
 function initLightbox() {
   const lb = $('#lb'), li = $('#lbImg'); let k = 0;
   const list = () => $$('#main [data-lb]');
-  window.openLb = el => { const l = list(); k = Math.max(0, l.indexOf(el)); li.src = l[k].src; lb.classList.add('open'); lenis && lenis.stop(); };
-  const go = d => { const l = list(); k = (k + d + l.length) % l.length; li.src = l[k].src; };
+  window.openLb = el => { const l = list(); k = Math.max(0, l.indexOf(el)); li.src = l[k].dataset.full || l[k].src; lb.classList.add('open'); lenis && lenis.stop(); };
+  const go = d => { const l = list(); k = (k + d + l.length) % l.length; li.src = l[k].dataset.full || l[k].src; };
   const close = () => { lb.classList.remove('open'); lenis && lenis.start(); };
   document.addEventListener('click', e => { const t = e.target.closest('[data-lb]'); if (t && !t.closest('.pol.grab') && !lb.classList.contains('open')) openLb(t); });
   $('#lbP').onclick = e => { e.stopPropagation(); go(-1); }; $('#lbN').onclick = e => { e.stopPropagation(); go(1); };

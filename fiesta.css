@@ -1,0 +1,128 @@
+/* =========================================================
+   Sophia XV — Día de Muertos × princesa × vaquera
+   Loaded after theme.css. Rosa mexicano, cempasúchil, morado and
+   turquesa over night plum; Rye wood-type headings, Pinyon Script
+   for the princess name. Ends with the phone performance rules.
+   ========================================================= */
+:root{--night:#120A12;--night-2:#1C0F1A;--blood-text:#FF6F91;--marigold:#FFB238;--rosa:#E5197A;--turq:#1FB5A8;--morado:#7B2CBF;--candle:#FFC864}
+html,body{background:var(--night)}
+.head h2{font-size:clamp(40px,5.4vw,96px);line-height:1.12;letter-spacing:.01em}
+.head h2 em,.letter h2 em{color:var(--marigold)}
+.head .no{display:inline-flex;align-items:center;font-family:var(--goth);font-size:17px;color:#2a1408;background:#F4EDE4;border:3px solid var(--marigold);padding:3px 11px 2px;box-shadow:4px 4px 0 var(--rosa);transform:rotate(-2deg)}
+.head .no::after{display:none}
+.letter h2{font-size:clamp(38px,4.4vw,74px);line-height:1.15}
+.brand,.env-name,.sig,.gracias{font-family:var(--script)!important;font-weight:400}
+.brand{font-size:34px;color:var(--marigold)}
+.gracias{font-size:clamp(110px,18vw,300px);line-height:1.15;color:var(--marigold)}
+.sig{color:var(--marigold);font-size:clamp(46px,4.4vw,74px)}
+.numeral{-webkit-text-stroke:1px rgba(255,178,56,.14)}
+.chapter b{color:var(--marigold)}
+.progress{background:linear-gradient(90deg,var(--rosa),var(--marigold),var(--turq))}
+
+/* moods */
+.mood-velvet{background:radial-gradient(80% 60% at 50% 0%,#4a0d33 0%,#1d0a1a 55%,#120A12 100%)}
+.mood-crypt{background:radial-gradient(70% 70% at 50% 40%,#231430,#120A12 75%)}
+.mood-blood{background:linear-gradient(180deg,#120A12 0%,#3a0a1e 50%,#120A12 100%)}
+.mood-night{background:radial-gradient(60% 50% at 50% 30%,#1f1544,#0e0818 80%)}
+.mood-church{background:radial-gradient(70% 60% at 50% 0%,#3d2410 0%,#1a0d0a 50%,#120A12 90%)}
+
+/* talavera tiles instead of damask */
+.damask{opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke-width='2'%3E%3Crect x='4' y='4' width='112' height='112' stroke='%231FB5A8'/%3E%3Ccircle cx='60' cy='60' r='16' stroke='%23FFB238'/%3E%3Cpath d='M60 20c8 10 8 20 0 24-8-4-8-14 0-24zM60 100c8-10 8-20 0-24-8 4-8 14 0 24zM20 60c10-8 20-8 24 0-4 8-14 8-24 0zM100 60c-10-8-20-8-24 0 4 8 14 8 24 0z' stroke='%23E5197A'/%3E%3Cpath d='M4 4l22 22M116 4L94 26M4 116l22-22M116 116L94 94' stroke='%237B2CBF'/%3E%3C/g%3E%3C/svg%3E");background-size:120px 120px}
+
+/* gate */
+#gate{background:radial-gradient(60% 60% at 50% 45%,#3a0f2a,#0c060b)}
+#decor{padding-top:calc(16vh + 110px)}
+.env{background:linear-gradient(160deg,#2a0f24,#120A12);border-color:rgba(255,178,56,.5)}
+.env::before{background:linear-gradient(160deg,#3a1430,#1a0a16)}
+.env-name{color:var(--marigold);font-size:calc(var(--ew) * .11)}
+.iris{background:radial-gradient(circle at 50% 50%,#FFB238,#E5197A 45%,#4a0d33 85%)}
+
+/* hero: princess name in gold script, crown, papel picado, fireworks */
+.hero-tint{background:linear-gradient(180deg,#2a0f3a,#6a1848 60%,#1a0618)}
+.hero-stage .flash{background:radial-gradient(70% 60% at 50% 30%,rgba(255,226,160,.6),rgba(255,255,255,.05) 70%)}
+.hero-fw{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero-picado{position:absolute;left:0;right:0;top:0;height:17vh;z-index:4;pointer-events:none}
+.hero-picado svg{width:100%;height:100%;display:block}
+.hero-crown{width:clamp(64px,7vw,116px);margin:0 auto -6px;color:var(--marigold);filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
+.hero-crown svg{width:100%;display:block}
+.hero-in h1{font-family:var(--script);font-size:clamp(130px,21vw,330px);line-height:1.15;filter:drop-shadow(0 10px 24px rgba(0,0,0,.75))}
+/* solid gold with a carved shadow: readable over the light castle; the padding keeps
+   the script's swashes and the p's descender from being clipped by each letter's box */
+.hero-in h1 .ltr{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#FFC44D;padding:.18em .12em .32em;margin:-.18em -.12em -.32em;text-shadow:0 3px 0 #8a4300,0 6px 18px rgba(0,0,0,.85),0 0 40px rgba(18,10,18,.7)}
+.hero-in h1 .echo{-webkit-text-stroke:1px rgba(255,178,56,.7)}
+.heartbeat{background:radial-gradient(closest-side,rgba(229,25,122,.32),transparent)}
+.hero-in .xv{font-family:var(--goth);color:var(--marigold);letter-spacing:.3em}
+.drip-wrap .hero-drip{height:84px}
+.hero-drip svg,.drip-title svg,.drips svg{width:100%;height:100%;display:block}
+.drop{top:46px;width:10px;height:6px;border-radius:50%;background:var(--marigold)}
+.drip-title{display:block;width:min(80vw,1000px);height:70px;margin:-30px auto 4vh}
+
+/* monarch butterflies fold their wings */
+.bat svg{animation:wing .26s ease-in-out infinite alternate}
+@keyframes wing{to{transform:scaleX(.28)}}
+
+/* sugar skulls float in color */
+.skull{opacity:.32}
+.picado svg{width:100%;height:100%}
+
+/* divider */
+.divider svg{width:min(560px,90vw);height:60px}
+
+/* traditions: lotería cards */
+.face.back .back-art.loteria{inset:10px;background:#F4EDE4;border:3px solid #2a1408;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:12% 8% 10%}
+.face.back .back-art.loteria::before{inset:5px;border-color:rgba(42,20,8,.35)}
+.lnum{position:absolute;left:10px;top:6px;font-family:var(--goth);font-size:26px;color:#2a1408}
+.lart{width:66%;color:#C8102E}
+.lart svg{width:100%!important;display:block;opacity:1}
+.lname{font-family:var(--goth);font-size:clamp(14px,1.5vw,22px);color:#2a1408;text-align:center;border-top:2px solid #2a1408;padding-top:6px;width:100%}
+.face.back span{display:none}
+
+/* ¡Con botas! — surprise dance */
+#surprise{padding-bottom:30vh;background:radial-gradient(70% 60% at 50% 20%,#2a1238,#0c0712 75%)}
+.thriller{font-family:var(--goth);font-size:clamp(56px,10vw,176px);line-height:1.1;color:var(--marigold);text-shadow:4px 4px 0 var(--rosa),8px 8px 0 rgba(0,0,0,.5)}
+.thriller::before,.thriller::after{display:none}
+.thriller-moon{background:radial-gradient(circle at 40% 40%,#fff2c8,#FFB238 55%,#E5197A 90%);box-shadow:0 0 100px 24px rgba(255,178,56,.3)}
+.horizon{background:radial-gradient(65% 75% at 50% 100%,rgba(229,25,122,.45),rgba(123,44,191,.18) 55%,transparent 75%)}
+.boots{left:0;right:0;bottom:3vh;height:18vh;z-index:0}
+.boot{position:absolute;bottom:0;width:clamp(54px,7vw,112px)}
+.boot-in{transform-origin:50% 100%}
+.boot-in svg{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+
+/* gifts: rosa bows, marigold ribbons */
+.gift .lid{background:linear-gradient(135deg,#3a1430,#5a1840);border-color:rgba(255,178,56,.45)}
+.gift .lid::before,.gift .lid::after{background:var(--marigold)}
+.gift .lid .bow{color:var(--rosa)}
+.gift figcaption{font-family:var(--goth);font-size:18px;color:var(--marigold)}
+.plaque{font-family:var(--goth);font-size:16px}
+
+/* ---------- smoother on phones ---------- */
+/* looping animations pause whenever their section is off screen (decor.js toggles .inview) */
+.sec:not(.inview) *,.sec:not(.inview) *::before,.sec:not(.inview) *::after,.divider:not(.inview) *{animation-play-state:paused!important}
+/* svh does not change while the address bar slides, so the sticky stages stop jumping */
+#portraits{height:240vh}
+.hero-stage,.door-stage,.stack-stage{height:100vh;height:100svh}
+@media (max-width:899px){
+  #portraits{height:190vh}
+  .grain,.chapter,.mist-layer,.fog-b,.fog-c{display:none!important}
+  .lang{backdrop-filter:none;background:rgba(18,10,18,.85)}
+  .moon,.heartbeat,.sweep{mix-blend-mode:normal}
+  .moon{opacity:.35}
+  .hero-in h1{font-size:30vw;filter:none}
+  /* no blend modes or photo filters on the zooming hero: the tint does the darkening */
+  #heroBg{filter:none!important}
+  .hero-tint{mix-blend-mode:normal;background:linear-gradient(180deg,rgba(42,15,58,.7),rgba(60,16,50,.6) 50%,rgba(18,10,18,.85))}
+  .gport{box-shadow:0 14px 30px rgba(0,0,0,.6)}
+  /* the focus-pull blur and the glowing bulbs were the costliest repaints on phones */
+  .focus .lead img{filter:none!important;transform:none!important}
+  .bulb,.bulb.on{transition:none}
+  .bulb.on{box-shadow:0 0 6px 2px rgba(255,214,140,.8)}
+  .hero-picado{height:11vh}
+  #main .ph img{transition:none}
+  .head h2{font-size:clamp(34px,10vw,52px)}
+  .head .no{font-size:14px}
+  .thriller{font-size:16vw}
+  .boot{width:13vw}
+  .gift figcaption{font-size:15px}
+  .lname{font-size:12px}
+  .lnum{font-size:18px}
+}

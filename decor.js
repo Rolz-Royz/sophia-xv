@@ -13,14 +13,19 @@ const R = (a, b) => a + Math.random() * (b - a);
 
 /* ---------- SVG library ---------- */
 const SVG = {
-  bat: '<svg viewBox="0 0 100 40" fill="currentColor"><path d="M50 14c-3-6-6-8-6-8l2 7c-6-4-16-6-26-2 4 2 6 6 6 10-6-2-14-1-20 4 8 0 14 4 17 9 6-6 15-8 23-6 3 3 4 5 4 8 0-3 1-5 4-8 8-2 17 0 23 6 3-5 9-9 17-9-6-5-14-6-20-4 0-4 2-8 6-10-10-4-20-2-26 2l2-7s-3 2-6 8z"/></svg>',
+  /* monarch butterfly — on Día de Muertos, the souls returning home */
+  bat: '<svg viewBox="0 0 100 64"><g stroke="#1a0a06" stroke-width="2.4" stroke-linejoin="round"><path fill="#F28C28" d="M48 30C40 8 18 0 6 6 0 10 4 26 14 32c8 4 22 2 34-2z"/><path fill="#E8761A" d="M48 33c-10 3-26 7-30 17-2 8 8 12 16 8 8-4 12-14 14-25z"/><path fill="#F28C28" d="M52 30C60 8 82 0 94 6c6 4 2 20-8 26-8 4-22 2-34-2z"/><path fill="#E8761A" d="M52 33c10 3 26 7 30 17 2 8-8 12-16 8-8-4-12-14-14-25z"/><path fill="none" stroke-width="1.4" d="M48 30L20 13M48 30L11 25M52 30L80 13M52 30L89 25M48 35L27 49M52 35L73 49"/></g><rect x="47" y="20" width="6" height="28" rx="3" fill="#1a0a06"/><g fill="#fff"><circle cx="9" cy="9" r="1.7"/><circle cx="91" cy="9" r="1.7"/><circle cx="6" cy="17" r="1.2"/><circle cx="94" cy="17" r="1.2"/><circle cx="20" cy="55" r="1.2"/><circle cx="80" cy="55" r="1.2"/></g></svg>',
   corner: '<svg class="corner {p}" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 61V22C3 11 11 3 22 3h39"/><path d="M3 42c11 0 17-6 17-17"/><path d="M25 3c0 11-6 17-17 17"/><circle cx="11" cy="11" r="3"/><path d="M32 7c6 4 11 4 17 0M7 32c4 6 4 11 0 17"/><path d="M14 22c4-2 6-4 8-8"/></svg>',
   rose: '<svg viewBox="0 0 120 300" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path pathLength="1" d="M60 300C58 250 66 200 60 120"/><path pathLength="1" d="M61 230c-14-6-26-2-34 8 12 4 24 2 34-8zM60 190c14-8 28-6 36 4-12 6-26 4-36-4z"/><path pathLength="1" d="M60 250l-6-5M61 210l6-4M60 160l-6-4"/><path pathLength="1" d="M60 120c-16-2-26-14-24-30 6-14 22-18 30-12 10-8 26-2 28 12 2 16-10 28-26 30z"/><path pathLength="1" d="M60 118c-8-8-8-20 2-26 8 4 10 16 2 24M50 96c4-8 14-10 20-4"/></svg>',
   bow: '<svg viewBox="0 0 100 60" fill="currentColor"><path d="M50 30C38 14 16 6 8 14s4 28 20 30c10 1 18-6 22-14zM50 30c12-16 34-24 42-16s-4 28-20 30c-10 1-18-6-22-14z"/><path d="M44 34l-12 26 10-4 6 6 4-24zM56 34l12 26-10-4-6 6-4-24z"/><circle cx="50" cy="31" r="8"/></svg>',
   roseWindow: (() => { let p = ''; for (let i = 0; i < 12; i++) p += `<ellipse cx="0" cy="-58" rx="13" ry="30" transform="rotate(${i * 30})"/><line x1="0" y1="-30" x2="0" y2="-95" transform="rotate(${i * 30 + 15})"/>`; return `<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width="1" color="#E2B260"><circle r="96"/><circle r="90"/><circle r="30"/><circle r="22"/>${p}<circle r="8"/></svg>`; })(),
   tracery: '<svg viewBox="0 0 100 40" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".8"><path d="M2 40Q2 10 50 2Q98 10 98 40"/><path d="M10 40Q10 16 50 9Q90 16 90 40"/><circle cx="50" cy="22" r="6"/><circle cx="40" cy="28" r="4"/><circle cx="60" cy="28" r="4"/></svg>',
   web: '<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".8"><path d="M0 0L200 60M0 0L170 130M0 0L110 190M0 0L40 200M0 0L200 10"/><path d="M40 12Q30 28 34 38Q20 34 8 40"/><path d="M90 28Q70 60 76 84Q46 74 20 90"/><path d="M140 44Q112 92 120 128Q76 114 34 138"/><path d="M190 58Q150 120 160 170Q104 150 50 186"/></svg>',
-  skull: '<svg viewBox="0 0 60 70" fill="currentColor" fill-rule="evenodd"><path d="M30 2C14 2 4 14 4 29c0 9 4 15 10 19v10c0 3 2 5 5 5h22c3 0 5-2 5-5V48c6-4 10-10 10-19C56 14 46 2 30 2zM19 26a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm22 0a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM30 42l4 8h-8z"/></svg>',
+  /* calavera de azúcar */
+  skull: '<svg viewBox="0 0 60 70"><path fill="#F4EDE4" d="M30 2C14 2 4 14 4 29c0 9 4 15 10 19v10c0 3 2 5 5 5h22c3 0 5-2 5-5V48c6-4 10-10 10-19C56 14 46 2 30 2z"/><circle cx="19" cy="31" r="8" fill="#E5197A"/><circle cx="41" cy="31" r="8" fill="#1FB5A8"/><circle cx="19" cy="31" r="3.4" fill="#FFB238"/><circle cx="41" cy="31" r="3.4" fill="#FFB238"/><path d="M30 39l-4 7h8z" fill="#C8102E"/><path d="M20 54h20M24 50v8M30 50v8M36 50v8" stroke="#3a2416" stroke-width="1.4"/><g fill="#FFB238"><circle cx="30" cy="11" r="3"/><circle cx="25" cy="14.5" r="2.5"/><circle cx="35" cy="14.5" r="2.5"/><circle cx="30" cy="18" r="2.5"/></g><circle cx="30" cy="14.5" r="1.8" fill="#E5197A"/><path d="M8 22c3-2 5-2 7 0M45 22c2-2 4-2 7 0" stroke="#7B2CBF" stroke-width="1.6" fill="none"/></svg>',
+  heart: '<svg viewBox="0 0 100 100"><path fill="#C8102E" stroke="#5e0715" stroke-width="2" d="M50 88C20 66 8 48 8 32 8 18 19 8 32 8c8 0 14 4 18 10 4-6 10-10 18-10 13 0 24 10 24 24 0 16-12 34-42 56z"/><path d="M28 24c-6 2-9 8-8 14" stroke="#ff9aa8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+  star: '<svg viewBox="0 0 100 100"><path fill="#FFB238" stroke="#7a4a00" stroke-width="2.5" stroke-linejoin="round" d="M50 6l12 30h32L68 56l10 32-28-19-28 19 10-32L6 36h32z"/></svg>',
+  boot: '<svg viewBox="0 0 80 90"><path fill="#7A2410" stroke="#2a0d05" stroke-width="2" stroke-linejoin="round" d="M16 2h28l3 44c1 7 6 11 15 14 9 3 15 9 15 16v6H40l-5-7h-9v7H14l2-36z"/><path d="M20 12h20M22 24c5 5 11 5 16 0M20 37c7 4 15 4 22 0" stroke="#FFB238" stroke-width="2" fill="none"/><path fill="#2a0d05" d="M14 80h12v8H14zM40 82h37v6H40z"/><circle cx="72" cy="76" r="2" fill="#FFB238"/></svg>',
   crown: '<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 52L20 16 40 36 60 6 80 36 100 16 108 52Z"/><path d="M12 52h96" stroke-width="5"/><circle cx="20" cy="13" r="4" fill="currentColor"/><circle cx="60" cy="4" r="4" fill="currentColor"/><circle cx="100" cy="13" r="4" fill="currentColor"/><circle cx="60" cy="38" r="5" fill="#C8102E" stroke="none"/></svg>',
   cardArt: '<svg viewBox="0 0 100 120" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M50 118V50"/><path d="M50 92c-12-6-22-2-28 6 10 3 20 1 28-6zM50 74c12-6 22-2 28 6-10 3-20 1-28-6z"/><path d="M50 50c-14-2-22-12-20-26 5-12 19-15 26-10 8-7 22-2 24 10 2 14-8 24-22 26z" fill="rgba(200,16,46,.55)"/><path d="M50 48c-7-7-7-17 2-22 7 4 8 14 2 21"/><path d="M50 100l-5-4M50 84l5-3M50 64l-5-3"/><circle cx="50" cy="8" r="2"/><path d="M30 10c6 4 14 4 20-2 6 6 14 6 20 2"/></svg>',
   hand: '<svg viewBox="0 0 60 130" fill="currentColor"><path d="M20 130V70c-4-6-8-14-8-22l-2-26c0-3 4-3 5 0l3 22 2-34c0-4 5-4 5 0l1 32 3-38c0-4 6-4 6 0l-1 38 5-32c1-4 6-3 5 1l-4 34 6-16c2-3 6-1 5 2l-8 30c-2 8-6 14-9 18v51z"/></svg>',
@@ -39,8 +44,31 @@ function drips(n = 1200) {
   }
   return `<svg viewBox="0 0 ${n} 70" preserveAspectRatio="none" fill="currentColor"><path d="${d}L0 6Z"/></svg>`;
 }
+/* cempasúchil garland: a string of marigolds */
+function garland(n = 1200) {
+  let g = `<path d="M0 12Q${n / 2} 52 ${n} 12" fill="none" stroke="#6b3d0a" stroke-width="2"/>`;
+  for (let x = 24; x < n - 10; x += R(46, 66)) {
+    const tt = x / n, y = 12 + 80 * tt * (1 - tt) + R(-2, 2), r = R(10, 15);
+    const c = ['#FFB238', '#FF8C1A', '#F59E0B', '#FFC53D'][Math.random() * 4 | 0];
+    if (Math.random() < .35) g += `<path d="M${x - 6} ${y + 2}q-14 6-18 0 6-8 18 0z" fill="#2D7A3A"/>`;
+    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283; g += `<circle cx="${(x + Math.cos(a) * r * .62).toFixed(1)}" cy="${(y + Math.sin(a) * r * .62).toFixed(1)}" r="${(r * .48).toFixed(1)}" fill="${c}"/>`; }
+    g += `<circle cx="${x}" cy="${y}" r="${(r * .42).toFixed(1)}" fill="${Math.random() < .5 ? '#C8102E' : '#8a4a00'}"/>`;
+  }
+  return `<svg viewBox="0 0 ${n} 80" preserveAspectRatio="none">${g}</svg>`;
+}
+/* a thin strip of papel picado flags along the top of a section */
+function picadoStrip(n = 1200) {
+  const cols = ['#E5197A', '#FF8C1A', '#7B2CBF', '#1FB5A8', '#FFB238', '#2D9C3C', '#C8102E'];
+  let g = `<path d="M0 4Q${n / 2} 16 ${n} 4" fill="none" stroke="rgba(244,237,228,.5)" stroke-width="1.2"/>`;
+  for (let i = 0, x = 6; x < n - 50; i++, x += 58) {
+    const tt = (x + 26) / n, y = 4 + 48 * tt * (1 - tt), c = cols[i % cols.length];
+    let zig = ''; for (let k = 0; k <= 6; k++) zig += `L${x + 52 - k * 52 / 6} ${y + 44 + (k % 2 ? -6 : 0)}`;
+    g += `<path fill-rule="evenodd" fill="${c}" opacity=".92" d="M${x} ${y}H${x + 52}V${y + 44}${zig}L${x} ${y + 44}Z M${x + 26} ${y + 14}a7 7 0 1 0 .1 0z M${x + 10} ${y + 28}h32v3h-32z"/>`;
+  }
+  return `<svg viewBox="0 0 ${n} 70" preserveAspectRatio="none">${g}</svg>`;
+}
 const papelPicado = () => {
-  const cols = ['#C8102E', '#1a0a0c', '#E2B260', '#7A0A1C', '#C8102E', '#1a0a0c', '#E2B260'];
+  const cols = ['#E5197A', '#FF8C1A', '#7B2CBF', '#1FB5A8', '#FFB238', '#C8102E', '#2D9C3C'];
   let g = '<path d="M0 6Q500 30 1000 6" fill="none" stroke="rgba(239,230,218,.4)" stroke-width="1.5"/>';
   cols.forEach((c, i) => {
     const x = 30 + i * 140, y = 8 + Math.sin((i + .5) / 7 * Math.PI) * 14;
@@ -51,7 +79,13 @@ const papelPicado = () => {
   });
   return `<svg viewBox="0 0 1000 150" preserveAspectRatio="xMidYMin slice">${g}</svg>`;
 };
-const dividerSVG = '<svg viewBox="0 0 560 60" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path class="stem" pathLength="1" d="M240 30H20M320 30h220"/><path class="stem" pathLength="1" d="M200 30l-6-8M160 30l-6 8M120 30l-6-8M80 30l-6 8M360 30l6-8M400 30l6 8M440 30l6-8M480 30l6 8"/><path class="stem" pathLength="1" d="M250 30c-6-10-2-20 8-22M310 30c6-10 2-20-8-22"/><circle cx="280" cy="30" r="15" fill="rgba(200,16,46,.6)"/><path d="M280 18c-7 3-9 11-4 16 6 4 13 0 13-7s-5-10-9-9" stroke="#F03A52"/></svg>';
+/* divider: a vine of marigolds with a sugar skull at its heart */
+const dividerSVG = (() => {
+  const fl = (x, r, c) => { let s = ''; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283; s += `<circle cx="${(x + Math.cos(a) * r * .6).toFixed(1)}" cy="${(30 + Math.sin(a) * r * .6).toFixed(1)}" r="${(r * .48).toFixed(1)}" fill="${c}"/>`; } return s + `<circle cx="${x}" cy="30" r="${(r * .4).toFixed(1)}" fill="#C8102E"/>`; };
+  let f = ''; [[70, 8, '#FF8C1A'], [140, 10, '#FFB238'], [205, 7, '#E5197A'], [355, 7, '#E5197A'], [420, 10, '#FFB238'], [490, 8, '#FF8C1A']].forEach(a => f += fl(...a));
+  const skull = SVG.skull.replace('<svg viewBox="0 0 60 70">', '').replace('</svg>', '');
+  return `<svg viewBox="0 0 560 60"><circle cx="-20" cy="-20" r="1" fill="none"/><path class="stem" pathLength="1" d="M250 30H20M310 30h230" fill="none" stroke="#2D7A3A" stroke-width="1.6"/><path class="stem" pathLength="1" d="M100 30q8-10 18-6M175 30q8 10 18 6M385 30q-8 10-18 6M460 30q-8-10-18-6" fill="none" stroke="#2D7A3A" stroke-width="1.4"/>${f}<g transform="translate(262 4) scale(.6)">${skull}</g></svg>`;
+})();
 
 const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 const addCorners = node => { node.classList.add('orn-frame'); ['tl', 'tr', 'bl', 'br'].forEach(p => node.appendChild(el(SVG.corner.replace('{p}', p)))); };
@@ -88,7 +122,7 @@ document.addEventListener('sophia:render', e => {
   /* ----- blood drips at the top of a few sections ----- */
   ['letter', 'decor', 'horaloca', 'finale'].forEach(id => {
     const s = sec(id); if (!s) return;
-    const d = el(`<div class="dec drips" style="top:0;bottom:auto;color:var(--blood);z-index:2">${drips()}</div>`); s.prepend(d);
+    const d = el(`<div class="dec drips" style="top:0;bottom:auto;z-index:2">${picadoStrip()}</div>`); s.prepend(d);
   });
 
   /* ----- I. hero: moon, lightning, bats, dripping name, scroll cue ----- */
@@ -107,12 +141,15 @@ document.addEventListener('sophia:render', e => {
     el(`<div class="scroll-cue" id="scrollCue"><span>${t('Scroll to enter', 'Desliza para entrar')}</span><i></i></div>`), el('<div class="hero-black" id="heroBlack"></div>'));
   hero.append(stage);
   // split the name into letters, with an outlined echo behind
+  stage.append(el(`<div class="hero-picado">${papelPicado()}</div>`));
+  zoom.after(el('<canvas class="hero-fw" id="heroFw"></canvas>'));
   const h1 = $('h1', inner); const name = h1.textContent.trim();
+  h1.before(el(`<div class="hero-crown" id="heroCrown">${SVG.crown}</div>`));
   h1.innerHTML = name.split('').map(c => `<span class="ltr">${c}</span>`).join('') + `<span class="echo" aria-hidden="true">${name}</span>`;
   h1.setAttribute('aria-label', name);
   // dripping bar under the name, with drops that fall from it
   const dw = el('<div class="drip-wrap" id="dripWrap"></div>');
-  dw.append(el(`<svg class="hero-drip" viewBox="0 0 1200 70" preserveAspectRatio="none" fill="currentColor">${drips().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`));
+  dw.append(el(`<div class="hero-drip">${garland()}</div>`));
   for (let i = 0; i < 5; i++) dw.append(el(`<i class="drop" style="left:${R(8, 92)}%"></i>`));
   h1.after(dw);
 
@@ -166,7 +203,7 @@ document.addEventListener('sophia:render', e => {
 
   /* ----- decor: cobwebs, spider, drifting skulls ----- */
   const dc = sec('decor');
-  dc.prepend(el(`<div class="dec web tl" style="z-index:3">${SVG.web}</div>`), el(`<div class="dec web tr" style="z-index:3">${SVG.web}</div>`), el('<div class="dec" style="inset:0;z-index:3"><i class="spider"></i></div>'));
+  dc.prepend(el(`<div class="dec picado" style="z-index:3">${papelPicado()}</div>`));
   const sk = el('<div class="dec dec-fill" style="z-index:1"></div>');
   for (let i = 0; i < 6; i++) sk.append(el(`<div class="skull" style="left:${R(4, 90)}%;top:${R(10, 85)}%;--s:${R(40, 90)}px;--d:${R(10, 18)}s;--x:${R(-60, 60)}px">${SVG.skull}</div>`));
   dc.prepend(sk);
@@ -184,7 +221,8 @@ document.addEventListener('sophia:render', e => {
   sec('guests').prepend(el('<div class="dec marquee15" aria-hidden="true">15</div>'), el('<div class="dec bulb-dots"></div>'));
 
   /* ----- traditions: ornate card backs ----- */
-  $$('.face.back').forEach(b => b.prepend(el(`<div class="back-art">${SVG.cardArt}</div>`)));
+  const LOT = [['La Corona', 'The Crown', SVG.crown], ['La Rosa', 'The Rose', SVG.cardArt], ['El Corazón', 'The Heart', SVG.heart], ['La Estrella', 'The Star', SVG.star]];
+  $$('.face.back').forEach((b, i) => { const [es, en, art] = LOT[i % 4]; b.prepend(el(`<div class="back-art loteria"><b class="lnum">${i + 1}</b><div class="lart">${art}</div><div class="lname">${t(en, es)}</div></div>`)); });
 
   /* ----- waltz: LED dance floor ----- */
   const ss = $('.stack-stage');
@@ -204,11 +242,11 @@ document.addEventListener('sophia:render', e => {
 
   /* ----- thriller: red moon, graveyard, hands, dripping title ----- */
   const sp = sec('surprise');
-  sp.prepend(el('<div class="dec thriller-moon"></div>'), el('<div class="dec horizon"></div>'), el(`<div class="dec graveyard">${SVG.graveyard}</div>`));
-  const hands = el('<div class="dec dec-fill" style="z-index:0" id="hands"></div>');
-  [6, 18, 31, 64, 78, 91].forEach((x, i) => hands.append(el(`<div class="hand" style="left:${x}%;transform:translateY(100%) rotate(${i % 2 ? 8 : -8}deg)">${SVG.hand}</div>`)));
-  sp.prepend(hands);
-  const thr = $('.thriller'); if (thr) thr.after(el(`<svg class="drip-title" viewBox="0 0 1200 70" preserveAspectRatio="none" fill="currentColor">${drips().replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`));
+  sp.prepend(el('<div class="dec thriller-moon"></div>'), el('<div class="dec horizon"></div>'));
+  const boots = el('<div class="dec boots" id="boots"></div>');
+  [4, 17, 30, 43, 56, 69, 82].forEach((x, i) => boots.append(el(`<div class="boot" style="left:${x}%;${i % 2 ? 'transform:scaleX(-1)' : ''}"><div class="boot-in">${SVG.boot}</div></div>`)));
+  sp.prepend(boots);
+  const thr = $('.thriller'); if (thr) thr.after(el(`<div class="drip-title">${garland()}</div>`));
 
   /* ----- hora loca: lasers ----- */
   const lz = el('<div class="dec lasers"></div>'), lc = ['#FF4DA6', '#4DF0FF', '#B6FF4D', '#B44DFF', '#FF4DA6', '#4DF0FF'];
@@ -227,7 +265,11 @@ document.addEventListener('sophia:render', e => {
   }
 
   /* ----- embers + lantern (page-wide) ----- */
-  if (!reduce) embers();
+  if (!reduce && fine) embers();
+
+  /* pause every looping animation in sections that are off screen */
+  const vis = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle('inview', x.isIntersecting)), { rootMargin: '15% 0px' });
+  $$('#main > section, .divider').forEach(n => vis.observe(n));
   if (fine && !reduce) lantern();
 
   if (window.gsap && window.ScrollTrigger) animate();
@@ -241,15 +283,16 @@ function animate() {
   /* hero: lightning every few seconds while the hero is on screen */
   let heroOn = true;
   ScrollTrigger.create({ trigger: '#portraits', start: 'top bottom', end: 'bottom top', onToggle: s => heroOn = s.isActive });
+  const fw = fireworks();
   const strike = () => {
-    if (heroOn && !reduce) gsap.timeline().to('#heroFlash', { opacity: 1, duration: .05 }).to('#heroFlash', { opacity: .2, duration: .08 }).to('#heroFlash', { opacity: .8, duration: .05 }).to('#heroFlash', { opacity: 0, duration: .9 });
-    setTimeout(strike, R(5000, 10000));
+    if (heroOn && !reduce && !document.hidden) fw.burst();
+    setTimeout(strike, R(fine ? 1600 : 2600, fine ? 3400 : 5200));
   };
-  setTimeout(strike, 4200);
+  document.addEventListener('sophia:open', () => { setTimeout(() => { fw.burst(); fw.burst(); }, 3600); setTimeout(strike, 5200); });
 
   /* bats: fly across the hero, the Thriller and the finale */
   ['#heroStage', '#surprise', '#finale'].forEach(sel => {
-    const host = document.querySelector(sel); if (!host || reduce) return;
+    const host = document.querySelector(sel); if (!host || reduce || !fine) return;
     let on = false;
     ScrollTrigger.create({ trigger: host, start: 'top 80%', end: 'bottom 20%', onToggle: s => on = s.isActive });
     const fly = () => {
@@ -283,13 +326,17 @@ function animate() {
     .to('#spill', { opacity: 1, duration: .15 }, 0).to('#spill', { width: '100%', marginLeft: '-50%', opacity: 0, duration: .85 }, .15);
 
   /* thriller: hands rise out of the graveyard */
-  document.querySelectorAll('#hands .hand').forEach((h, i) => gsap.to(h, { y: () => -h.offsetHeight * R(.35, .75), duration: 1.4, ease: 'back.out(1.6)', delay: i * .12, scrollTrigger: { trigger: '#surprise', start: 'top 40%' } }));
+  gsap.from('#boots .boot', { yPercent: 120, duration: 1, stagger: .08, ease: 'back.out(1.8)', scrollTrigger: { trigger: '#surprise', start: 'top 45%' } });
+  const stomp = gsap.timeline({ repeat: -1, paused: true });
+  document.querySelectorAll('#boots .boot-in').forEach((b, i) => stomp.to(b, { y: -16, rotate: -6, duration: .12, ease: 'power2.out' }, i * .14).to(b, { y: 0, rotate: 0, duration: .1, ease: 'power3.in' }, i * .14 + .12));
+  stomp.to({}, { duration: .4 });
+  if (!reduce) ScrollTrigger.create({ trigger: '#surprise', start: 'top 60%', end: 'bottom top', onToggle: st => st.isActive ? stomp.play() : stomp.pause() });
   gsap.fromTo('.thriller-moon', { yPercent: 40 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#surprise', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* family portraits swing on their nails, then settle */
   document.querySelectorAll('.gport').forEach((g, i) => {
-    gsap.set(g, { rotate: i % 2 ? 9 : -9, opacity: 0, y: -40 });
-    gsap.to(g, { rotate: 0, opacity: 1, y: 0, duration: 2.4, delay: (i % 3) * .15, ease: 'elastic.out(1,.3)', scrollTrigger: { trigger: g, start: 'top 88%' } });
+    gsap.set(g, { rotate: fine ? (i % 2 ? 9 : -9) : 0, opacity: 0, y: -40 });
+    gsap.to(g, { rotate: 0, opacity: 1, y: 0, duration: fine ? 2.4 : .9, delay: (i % 3) * .15, ease: fine ? 'elastic.out(1,.3)' : 'power3.out', scrollTrigger: { trigger: g, start: 'top 88%' } });
   });
 
   /* staircase XV and the toast */
@@ -304,17 +351,17 @@ function animate() {
 function heroCinema() {
   const ltrs = [...document.querySelectorAll('#portraits .ltr')];
   const extras = ['#portraits .xv', '#portraits .hero-in p', '#scrollCue'];
-  gsap.set('#heroBg', { scale: 1.3, filter: 'brightness(.35) saturate(.6)' });
+  gsap.set('#heroBg', fine ? { scale: 1.3, filter: 'brightness(.35) saturate(.6)' } : { scale: 1.3, filter: 'brightness(.72) saturate(1.08)' });
   gsap.set('#heroTint', { opacity: .9 });
-  gsap.set(ltrs, { yPercent: -160, opacity: 0, rotate: () => R(-25, 25), filter: 'blur(14px)' });
+  gsap.set(ltrs, { yPercent: -160, opacity: 0, rotate: () => R(-25, 25), filter: fine ? 'blur(14px)' : 'none' });
   gsap.set(extras, { opacity: 0, y: 30 });
   gsap.set('#portraits .echo', { opacity: 0, scale: 1.6 });
-  gsap.set('#dripWrap .hero-drip', { scaleY: 0, transformOrigin: '50% 0' });
+  gsap.set('#dripWrap .hero-drip', { clipPath: 'inset(0 100% 0 0)' });
 
   const flash = (tl, at, peak = 1) => tl.to('#heroFlash', { opacity: peak, duration: .04 }, at).to('#heroFlash', { opacity: .15, duration: .07 }).to('#heroFlash', { opacity: peak * .8, duration: .04 }).to('#heroFlash', { opacity: 0, duration: .7 });
 
   document.addEventListener('sophia:open', () => {
-    if (reduce) { gsap.set(ltrs, { yPercent: 0, opacity: 1, rotate: 0, filter: 'none' }); gsap.set(extras, { opacity: 1, y: 0 }); gsap.set(['#heroBg'], { scale: 1, filter: 'none' }); gsap.set('#heroTint', { opacity: .3 }); gsap.set('#dripWrap .hero-drip', { scaleY: 1 }); gsap.set('#portraits .echo', { opacity: .3, scale: 1 }); return; }
+    if (reduce) { gsap.set(ltrs, { yPercent: 0, opacity: 1, rotate: 0, filter: 'none' }); gsap.set(extras, { opacity: 1, y: 0 }); gsap.set(['#heroBg'], { scale: 1, filter: 'none' }); gsap.set('#heroTint', { opacity: .3 }); gsap.set('#dripWrap .hero-drip', { clipPath: 'inset(0 0% 0 0)' }); gsap.set('#portraits .echo', { opacity: .3, scale: 1 }); return; }
     // the broken seal spills its wax across the screen from where it was
     const s = document.getElementById('seal'), r = s ? s.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
     const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
@@ -324,14 +371,15 @@ function heroCinema() {
       // lightning tears the red open onto the castle
       .add(() => { const f = document.getElementById('heroFlash'); if (f) gsap.fromTo(f, { opacity: 1 }, { opacity: 0, duration: .5 }); }, 2.3)
       .to(iris, { opacity: 0, duration: .55, ease: 'power2.out', onComplete: () => iris.remove() }, 2.3)
-      .to('#heroBg', { scale: 1, filter: 'brightness(.72) saturate(1.08) contrast(1.12)', duration: 3.4, ease: 'expo.out' }, 2.3)
+      .to('#heroBg', fine ? { scale: 1, filter: 'brightness(.72) saturate(1.08) contrast(1.12)', duration: 3.4, ease: 'expo.out' } : { scale: 1, duration: 3.4, ease: 'expo.out' }, 2.3)
       .to('#heroTint', { opacity: .5, duration: 2.6, ease: 'power2.out' }, 2.4)
       .add(batSwarm, 2.5)
       // the name drops in, letter by letter
       .to(ltrs, { yPercent: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', duration: 1.1, stagger: .09, ease: 'back.out(1.6)' }, 2.7);
     flash(tl, 3.55, 1);
     tl.to('#portraits .echo', { opacity: .35, scale: 1, duration: 1.6, ease: 'expo.out' }, 3.55)
-      .to('#dripWrap .hero-drip', { scaleY: 1, duration: 1.6, ease: 'power2.out' }, 3.6)
+      .to('#dripWrap .hero-drip', { clipPath: 'inset(0 0% 0 0)', duration: 1.6, ease: 'power2.inOut' }, 3.6)
+      .from('#heroCrown', { y: -60, opacity: 0, rotate: -12, duration: 1.2, ease: 'bounce.out' }, 3.4)
       .to(extras, { opacity: 1, y: 0, duration: 1.2, stagger: .15, ease: 'expo.out' }, 3.9)
       .add(() => { document.getElementById('portraits').classList.add('alive'); dropLoop(); }, 4.4);
   });
@@ -348,7 +396,7 @@ function heroCinema() {
   function batSwarm() {
     const st = document.getElementById('heroStage'); if (!st) return;
     const W = st.offsetWidth, H = st.offsetHeight;
-    for (let i = 0; i < 16; i++) {
+    for (let i = 0; i < (fine ? 18 : 9); i++) {
       const b = el(`<div class="bat" style="--w:${R(18, 34)}px">${SVG.bat}</div>`); st.append(b);
       const a = R(-Math.PI, 0), d = R(.6, 1.1) * Math.max(W, H);
       gsap.set(b, { x: W * .5, y: H * .55, scale: .4, opacity: 0 });
@@ -359,7 +407,7 @@ function heroCinema() {
   // scrolling carries the camera through the castle door, then into darkness
   gsap.timeline({ scrollTrigger: { trigger: '#portraits', start: 'top top', end: 'bottom bottom', scrub: true } })
     .to('#heroZoom', { scale: 3.4, ease: 'power2.in', duration: 1 }, 0)
-    .to('#portraits .hero-in', { yPercent: -35, scale: 1.25, opacity: 0, filter: 'blur(8px)', ease: 'power1.in', duration: .5 }, 0)
+    .to('#portraits .hero-in', fine ? { yPercent: -35, scale: 1.25, opacity: 0, filter: 'blur(8px)', ease: 'power1.in', duration: .5 } : { yPercent: -35, scale: 1.15, opacity: 0, ease: 'power1.in', duration: .5 }, 0)
     .to('#scrollCue', { opacity: 0, duration: .1 }, 0)
     .to('#heroMoon', { yPercent: -60, opacity: 0, duration: .6 }, 0)
     .to('.fogL', { yPercent: -35, opacity: 1, duration: 1 }, 0)
@@ -374,21 +422,40 @@ function heroCinema() {
   }
 }
 
-/* ---------- embers rising through the whole page ---------- */
+/* ---------- fireworks over the castle ---------- */
+function fireworks() {
+  const c = document.getElementById('heroFw'); if (!c) return { burst() {} };
+  const x = c.getContext('2d'); let sparks = [], run = false;
+  const cols = ['#FFB238', '#FF8C1A', '#E5197A', '#1FB5A8', '#FFE08A', '#ffffff', '#7B2CBF'];
+  const size = () => { const d = Math.min(devicePixelRatio, 2); c.width = c.offsetWidth * d; c.height = c.offsetHeight * d; }; size(); addEventListener('resize', size);
+  function step() {
+    x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'lighter';
+    for (const p of sparks) { p.vy += .035 * p.k; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.l -= .012; x.globalAlpha = Math.max(p.l, 0); x.fillStyle = p.c; x.fillRect(p.x, p.y, 2.2 * p.k, 2.2 * p.k); }
+    x.globalAlpha = 1; sparks = sparks.filter(p => p.l > 0);
+    if (sparks.length) requestAnimationFrame(step); else { run = false; x.clearRect(0, 0, c.width, c.height); }
+  }
+  return { burst() {
+    const k = c.width / c.offsetWidth || 1, cx = c.width * R(.15, .85), cy = c.height * R(.08, .38), col = cols[Math.random() * cols.length | 0], n = fine ? 80 : 46;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.283, v = R(1.6, 3.6) * k; sparks.push({ x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, c: Math.random() < .2 ? '#ffffff' : col, k }); }
+    if (!run) { run = true; requestAnimationFrame(step); }
+  } };
+}
+
+/* ---------- petals drifting through the whole page ---------- */
 function embers() {
   const c = document.createElement('canvas'); c.id = 'embers'; document.body.append(c);
   const x = c.getContext('2d'); let W, H;
   const size = () => { W = c.width = innerWidth * devicePixelRatio; H = c.height = innerHeight * devicePixelRatio; }; size(); addEventListener('resize', size);
   const n = innerWidth < 900 ? 18 : 36;
-  const ps = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), r: R(.6, 2.2), s: R(.0004, .0012), w: R(0, 6.28), h: Math.random() < .7 ? '240,58,82' : '226,178,96' }));
+  const ps = Array.from({ length: n }, () => ({ x: Math.random(), y: Math.random(), r: R(2.5, 5), s: R(.0005, .0012), w: R(0, 6.28), h: ['255,166,43', '245,158,11', '229,25,122', '200,16,46'][Math.random() * 4 | 0] }));
   (function tick() {
     if (!document.hidden) {
       x.clearRect(0, 0, W, H);
       for (const p of ps) {
-        p.y -= p.s; p.w += .02; if (p.y < -.02) { p.y = 1.02; p.x = Math.random(); }
-        const a = (Math.sin(p.w * 2) * .5 + .5) * .55, px = (p.x + Math.sin(p.w) * .01) * W, py = p.y * H, r = p.r * devicePixelRatio;
-        const g = x.createRadialGradient(px, py, 0, px, py, r * 4); g.addColorStop(0, `rgba(${p.h},${a})`); g.addColorStop(1, `rgba(${p.h},0)`);
-        x.fillStyle = g; x.beginPath(); x.arc(px, py, r * 4, 0, 6.28); x.fill();
+        p.y += p.s; p.w += .02; if (p.y > 1.02) { p.y = -.02; p.x = Math.random(); }
+        const px = (p.x + Math.sin(p.w) * .02) * W, py = p.y * H, r = p.r * devicePixelRatio;
+        x.save(); x.translate(px, py); x.rotate(p.w); x.fillStyle = `rgba(${p.h},.55)`; x.beginPath(); x.ellipse(0, 0, r, r * .55, 0, 0, 6.283); x.fill(); x.restore();
       }
     }
     requestAnimationFrame(tick);

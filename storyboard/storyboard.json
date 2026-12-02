@@ -210,8 +210,8 @@
   },
   {
    "id": "decor",
-   "t": "A haunted night",
-   "es": "Una noche embrujada",
+   "t": "A night of calaveras",
+   "es": "Noche de calaveras",
    "when": "Evening · the venue",
    "src": "DOE 487–529",
    "lead": "523",
@@ -222,8 +222,8 @@
     "517",
     "505"
    ],
-   "note": "Halloween decor: skulls, red roses, candelabras, the cake.",
-   "fx": "Fog layer + candle flicker + floating skulls/roses; the haunted centerpiece."
+   "note": "Halloween with a Mexican heart: calaveras, red roses, candelabras, the cake.",
+   "fx": "Papel picado, floating sugar skulls, marigold petals and candlelight."
   },
   {
    "id": "entrance",
@@ -336,8 +336,8 @@
   },
   {
    "id": "surprise",
-   "t": "Surprise dance: Thriller & more",
-   "es": "Baile sorpresa: Thriller y más",
+   "t": "Surprise dance: boots on!",
+   "es": "Baile sorpresa: ¡con botas!",
    "when": "Night",
    "src": "DOE 929–1053",
    "lead": "946",

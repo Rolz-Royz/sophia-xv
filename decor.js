@@ -333,6 +333,9 @@ function animate() {
   if (!reduce) ScrollTrigger.create({ trigger: '#surprise', start: 'top 60%', end: 'bottom top', onToggle: st => st.isActive ? stomp.play() : stomp.pause() });
   gsap.fromTo('.thriller-moon', { yPercent: 40 }, { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#surprise', start: 'top bottom', end: 'bottom top', scrub: true } });
 
+  /* all the chambelanes together: the frame unwraps like the gifts above it */
+  gsap.fromTo('.cham-group', { clipPath: 'inset(0 50% 0 50%)', y: 40 }, { clipPath: 'inset(0 0% 0 0%)', y: 0, duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: '.cham-group', start: 'top 85%' } });
+
   /* family portraits swing on their nails, then settle */
   document.querySelectorAll('.gport').forEach((g, i) => {
     gsap.set(g, { rotate: fine ? (i % 2 ? 9 : -9) : 0, opacity: 0, y: -40 });

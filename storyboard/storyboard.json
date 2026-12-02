@@ -113,17 +113,17 @@
    "t": "Gifts for her chambelanes",
    "es": "Regalos a sus chambelanes",
    "when": "Morning · at home",
-   "src": "DOE 83–116 (one box per chambelán)",
+   "src": "DOE 83–116 (gifts), 570 (all together)",
    "lead": "88",
    "alts": [
     "90",
     "99",
     "105",
-    "108",
-    "116"
+    "108"
    ],
-   "note": "Six chambelanes, one gift box each: I 83–88, II 89–92, III 93–99, IV 100–106, V 107–110, VI 111–116.",
-   "fx": "Gift boxes that open one by one on scroll (one per chambelán)."
+   "note": "Five chambelanes have gift photos: I 83–88, II 89–92, III 93–99, IV 100–106, V 107–116. All six together: 570 (also 382 at the altar, 470 on the staircase).",
+   "fx": "Gift boxes that open one by one on scroll (one per chambelán).",
+   "group": "570"
   },
   {
    "id": "leaving",
@@ -654,6 +654,10 @@
    934
   ],
   "565": [
+   1400,
+   934
+  ],
+  "570": [
    1400,
    934
   ],

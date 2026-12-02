@@ -402,7 +402,8 @@ S.push(`<section class="sec" id="family-home">${head('family-home', idx('family-
   </div>
   <div class="gallery-row">${F.slice(3).map(k => `<figure class="gport small">${img(k)}</figure>`).join('')}</div></section>`);
 S.push(`<section class="sec" id="chambelanes">${head('chambelanes', idx('chambelanes'), t('Gifts for my <em>chambelanes</em>', 'Regalos a mis <em>chambelanes</em>'), t('Thank you for standing by me, every step.', 'Gracias por acompañarme en cada paso.'))}
-  <div class="gifts">${pics('chambelanes').map((k, i) => `<figure class="gift">${img(k)}<div class="lid"><span>${ROMAN[i]}</span></div><figcaption>${t('Chambelán', 'Chambelán')} ${ROMAN[i]}</figcaption></figure>`).join('')}</div></section>`);
+  <div class="gifts">${pics('chambelanes').map((k, i) => `<figure class="gift">${img(k)}<div class="lid"><span>${ROMAN[i]}</span></div><figcaption>${t('Chambelán', 'Chambelán')} ${ROMAN[i]}</figcaption></figure>`).join('')}</div>
+  ${P.chambelanes.group ? `<figure class="cham-group">${img(P.chambelanes.group)}<figcaption>${t('All my <em>chambelanes</em>', 'Todos mis <em>chambelanes</em>')}</figcaption></figure>` : ''}</section>`);
 S.push(`<section class="sec" id="leaving">${head('leaving', idx('leaving'), t('Off to <em>church</em>', 'Rumbo a la <em>iglesia</em>'), t('And off we went, dress flying in the wind.', 'Y nos fuimos, con el vestido volando al viento.'))}
   <div class="strip">${pics('leaving').map(k => img(k)).join('')}</div></section>`);
 S.push(`<section class="sec" id="mass">${head('mass', idx('mass'), t('The <em>Mass</em>', 'La <em>misa</em>'), t('Thank you for every prayer.', 'Gracias por cada oración.'))}
